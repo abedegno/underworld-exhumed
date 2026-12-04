@@ -889,11 +889,15 @@ int far do_trap_hack(struct Object far *trap, register int x, register int y)
         info[7] = trap->ol.f.owner;
         info[8] = OBJ_FINEY(trap) > 0 ? 1
                 : Obj_MemTPtr(CharacterThatTriggeredTrap);
+#ifdef __TURBOC__
         /* match: this call pushes `all` as an int, not converted to gronk_whoami's
            unsigned char */
         ((void (far *)(int, int, NEARPTR, WhoamiFn))gronk_whoami)(
+#else
+        gronk_whoami(
+#endif
             ((OBJ_HEADING(trap) > 0 ? 1 : 0) << 7) + OBJ_Z(trap),
-            OBJ_FINEX(trap) > 0 ? 1 : 0, (NEARPTR)info, (WhoamiFn)gronkify_change_goal);
+            OBJ_FINEX(trap) > 0 ? 1 : 0, (NEARPTR)info, gronkify_change_goal);
         break;
     case 44:
         player_sleep(trap->ol.f.owner);

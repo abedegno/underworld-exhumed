@@ -2297,7 +2297,7 @@ void far put_player_in_jail(void)
     row[7] = 1;
     row[8] = 0;
     gronk_race(0x1C, 1, 2, (char (far *)(struct Object far *, NEARPTR))gronkify_attitude);
-    gronk_race(0x1C, 1, (NEARPTR)row, (char (far *)(struct Object far *, NEARPTR))gronkify_change_goal);
+    gronk_race(0x1C, 1, (NEARPTR)row, gronkify_change_goal);
     SET_QUEST(112, 1);
     update_all_critters_whilst_player_snoozes();
     gronk_whoami(0x8E, 1, (NEARPTR)&lb_index, (WhoamiFn)gronkify_find);
