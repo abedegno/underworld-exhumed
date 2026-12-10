@@ -1,0 +1,45 @@
+# Create the Bishop gate save beside the raised portcullis on Prison Tower floor 7.
+14000 key esc
+16500 key esc
+20000 key enter        # Create Character
+24000 key enter        # every default: sex, handedness, class, the skills, the portrait,
+26000 key enter        # the difficulty
+28000 key enter
+30000 key enter
+32000 key enter
+34000 key enter
+36000 key enter
+38000 key enter
+40000 key a            # the name
+40200 key v
+40400 key a
+40600 key t
+40800 key a
+41000 key r
+42000 key enter
+44000 key enter        # Yes
+50000 cheat goto 15 28 31  # north-facing, beside the pull chain
+52500 key f2           # Use the pull chain on the north wall
+53000 move 200 113
+53400 mdown 200 113 right
+53800 mup 200 113 right
+55000 down shift       # two 45-degree steps clockwise to face east
+55300 key d
+55900 key d
+56200 up shift
+58000 down ctrl        # Save in slot 1 as "bishop gate"
+58100 key s
+58300 up ctrl
+60000 key enter
+61600 key b
+61820 key i
+62040 key s
+62260 key h
+62480 key o
+62700 key p
+62920 key space
+63140 key g
+63360 key a
+63580 key t
+63800 key e
+65000 key enter
