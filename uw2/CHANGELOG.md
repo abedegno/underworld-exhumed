@@ -2,7 +2,7 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw2-vX.Y.Z` (before the move to Underworld Exhumed, `vX.Y.Z`).
 
-## Unreleased
+## 1.2.5 (10 December 2026)
 
 - **Fixed:** walking through the portcullis on Bishop’s floor of the Prison Tower could stop the web port.
 
