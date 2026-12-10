@@ -99,8 +99,9 @@ void far gronk_critid(int params, unsigned char all, NEARPTR row,
 char far ev_donothing(void) { return 0; }
 
 /* Event 1: the critter gets goal row[7] with target row[8]. */
-char far gronkify_change_goal(struct Object far *npc, char *row)
+char far gronkify_change_goal(struct Object far *npc, NEARPTR arg)
 {
+    char *row = (char *)arg;
     change_critter_goal(npc, row[7], (unsigned char)row[8]);
     return 0;
 }
@@ -110,7 +111,7 @@ char far ev_change_goal(char far *row)
     struct SCDRow copy;
     FAR_COPY(&copy, row, 16);
     gronk_critid(copy.p.npc.critters, 1, (NEARPTR)&copy,
-                 (char (far *)(struct Object far *, NEARPTR))gronkify_change_goal);
+                 gronkify_change_goal);
     return 0;
 }
 

@@ -131,7 +131,7 @@ char far Sched_DoEvent(unsigned char far *row);
 /* A schedule event's handler (NestedSCDEventCodeJumps_dseg_67d6_1344 and
    SCDEventCodeJumps_dseg_67d6_1364), given the event row. */
 typedef char (far *SCDEventFn)(unsigned char far *);
-char far gronkify_change_goal(struct Object far *npc, char *row);
+char far gronkify_change_goal(struct Object far *npc, NEARPTR arg);
 extern SCDEventFn NestedSCDEventCodeJumps_dseg_67d6_1344[8];
 extern SCDEventFn SCDEventCodeJumps_dseg_67d6_1364[12];
 
