@@ -19,7 +19,7 @@
   }
  },
  "replay_build": {
-  "exe_sha256": "8b17d9df1c96ef9d8c74fc17fe27b1ca0d95eb12ec61a1a082bebece24767a8a"
+  "exe_sha256": "869f549ee162ad27cddaa5747b12dfcf9885d33a223bc6b4ecad21d6f88cf4e3"
  },
  "dos": {
   "backend": "dosbox-x",
