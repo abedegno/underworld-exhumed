@@ -12,6 +12,7 @@ on:
   push:
     paths:
       - 'uw1/**'
+      - 'tools/combatcheck.py'
       - 'exhume'
       - '.gitmodules'
       - '.gitattributes'
@@ -23,6 +24,7 @@ on:
   pull_request:
     paths:
       - 'uw1/**'
+      - 'tools/combatcheck.py'
       - 'exhume'
       - '.gitmodules'
       - '.gitattributes'

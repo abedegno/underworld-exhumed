@@ -958,7 +958,7 @@ signed char far compute_trz_or_try_rather(unsigned speed, unsigned char flag)
     dist = cSqRt(tdisttsqr);
     if (dist == 0)
         return dz > 0 ? 0xF : 0xF1;
-    trz = (dz << 2) / dist;
+    trz = (dz * 4) / dist;
     if (trz > 0xF)
         trz = 0xF;
     if (trz < -0xF)

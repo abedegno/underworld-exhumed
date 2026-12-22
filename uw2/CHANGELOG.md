@@ -2,6 +2,10 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw2-vX.Y.Z` (before the move to Underworld Exhumed, `vX.Y.Z`).
 
+## Unreleased
+
+- **Fixed:** homing darts now follow the original DOS trajectory when tracking a lower target. The port used a wider number for the height difference, which could change the dart's pitch.
+
 ## 1.2.8 (22 December 2026)
 
 - **Fixed:** combat damage scaling now keeps the original game's 16-bit multiplication. At high damage and power values, the port could inflict damage where DOS reduces the hit to zero. Existing saves remain compatible.
