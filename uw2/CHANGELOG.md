@@ -2,11 +2,14 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw2-vX.Y.Z` (before the move to Underworld Exhumed, `vX.Y.Z`).
 
-## Unreleased
+## 1.2.9 (22 December 2026)
 
-- **Fixed** active creatures now use the DOS distance calculation for combat, facing and player avoidance. At certain long distances, the ports could choose a different action.
-- **Fixed** fast diagonal movement and wall rebounds now use the original DOS arithmetic. Crowded tiles can no longer overrun the eight-object collision list.
-- **Fixed:** homing darts now follow the original DOS trajectory when tracking a lower target. The port used a wider number for the height difference, which could change the dart's pitch.
+- Fast diagonal movement and rebounds from walls now match the original DOS calculations.
+- At long range, creatures now use the same distance calculation as DOS when deciding whether to attack, turn toward you or steer around you.
+- Creatures now stop adding squares to a direct route when it reaches the 63-square limit. Crowded tiles also respect the limit of eight simultaneous object collisions.
+- Homing darts now follow the original DOS trajectory when tracking a target below them.
+
+Existing saves remain compatible. New tests verify that DOS and the port can load each other's saves, save again in a second slot and restore the new position without changing the first slot.
 
 ## 1.2.8 (22 December 2026)
 
