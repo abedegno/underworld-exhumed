@@ -44,6 +44,28 @@ def instrument(source):
         if (probe) {
             fprintf(probe, "hit target=%d roll=%d power=%u damage=%d hp=%u level=%d\\n",
                     hitobj, damage, power, ddone, def->hp, level);
+            /* Exercise both real math entries, including the castle regression.
+               Restore all AI inputs and leave the live creature untouched. */
+            {
+                struct Object scratch;
+                struct Object far *saved = meptr;
+                int oldx = tdx, oldy = tdy, i;
+                scratch.pos = 0;
+                scratch.b18 = 0;
+                meptr = &scratch;
+                for (i = 0; i < 8; i++) {
+                    tdx = (i & 1) ? 3 : -3;
+                    tdy = (i & 2) ? -25 : 25;
+                    SET_HEADING(meptr, (i & 4) ? 0 : 4);
+                    SET_FINEHEAD(meptr, 0);
+                    turn_real_fine(tdx, tdy);
+                    fprintf(probe, "turn %d %u\\n", i,
+                            (unsigned)(OBJ_HEADING(meptr) * 32 + OBJ_FINEHEAD(meptr)));
+                }
+                meptr = saved;
+                tdx = oldx;
+                tdy = oldy;
+            }
             fclose(probe);
         }
     }
@@ -96,16 +118,34 @@ def prepare(work, game):
     return tree
 
 
-def trace(path, fixed=True):
+# Target index, starting HP and full replay checkpoint count.
+CASES = {'uw1': (197, 11, 27), 'uw2': (254, 117, 33)}
+
+
+# Real cSqRt and cAtan2 results from DOS. The first is the UW2 castle turn.
+TURNS = (160, 96, 133, 124, 252, 5, 224, 32)
+HIT_LINES = len(TURNS) + 2
+
+
+def trace(path, game, fixed=True):
     lines = path.read_text().splitlines()
-    assert lines and len(lines) % 2 == 0, f'No complete hits in {path}'
+    target, start_hp, _ = CASES[game]
+    if not lines or len(lines) % HIT_LINES or (fixed and len(lines) != 3 * HIT_LINES):
+        raise ValueError(f'Unexpected hit count or incomplete trace in {path}')
     changed = False
-    for before, after in zip(lines[::2], lines[1::2]):
+    for offset in range(0, len(lines), HIT_LINES):
+        before, after = lines[offset], lines[offset + HIT_LINES - 1]
+        for i, heading in enumerate(TURNS):
+            actual = lines[offset + 1 + i]
+            if actual != f'turn {i} {heading}':
+                raise ValueError(f'Unexpected turn in {path}: {actual}, expected {heading}')
         hit = re.fullmatch(r'hit target=(\d+) roll=160 power=255 damage=(-?\d+) hp=(\d+) level=(\d+)', before)
         end = re.fullmatch(r'after hp=(\d+) result=(\d+)', after)
         assert hit and end, f'Unexpected trace in {path}: {before} / {after}'
         damage, hp, level = map(int, hit.groups()[1:])
         remaining, result = map(int, end.groups())
+        if (fixed or offset == 0) and (int(hit[1]), hp) != (target, start_hp):
+            raise ValueError(f'Unexpected encounter in {path}: {before}')
         if fixed:
             assert damage == level == result == 0 and hp > 0 and remaining == hp, (before, after)
         changed |= remaining < hp
@@ -143,9 +183,12 @@ def child(tree, work, game, backend, negative):
                      exe=str(tree / game / 'build/replay' / ('UW.EXE' if game == 'uw1' else 'UW2.EXE')),
                      timeout=180, backend=backend) == 0
     assert R.compare(str(dos / 'STATE.OUT'), str(work / 'native/STATE.OUT'), quiet=True) == 0
-    native_trace = trace(work / 'native/home/COMBAT.TXT')
-    assert native_trace == trace(dos / 'COMBAT.TXT'), 'DOS/native hit traces differ'
-    print(f'{game}: {len(native_trace) // 2} controlled hits; DOS/native checkpoints and health agree.')
+    checkpoints = R.read_dump(str(dos / 'STATE.OUT'))
+    if len(checkpoints) != CASES[game][2] or checkpoints[-1]['kind'] != 4:
+        raise ValueError(f'Incomplete {game} combat replay')
+    native_trace = trace(work / 'native/home/COMBAT.TXT', game)
+    assert native_trace == trace(dos / 'COMBAT.TXT', game), 'DOS/native hit traces differ'
+    print(f'{game}: {len(native_trace) // HIT_LINES} controlled hits; DOS/native checkpoints and health agree.')
     if negative:
         combat = tree / game / 'src/combat/COMBAT.C'
         source = combat.read_text()
@@ -153,7 +196,7 @@ def child(tree, work, game, backend, negative):
         combat.write_text(source.replace('(int16)(damage * power) >> 7', '(damage * power) >> 7'))
         run(build, tree, work / 'build-old.log')
         assert R.run_port(recording, str(work / 'old'), stage=str(stage)) == 0
-        trace(work / 'old/home/COMBAT.TXT', fixed=False)
+        trace(work / 'old/home/COMBAT.TXT', game, fixed=False)
         with (work / 'old-compare.log').open('w') as log, contextlib.redirect_stdout(log):
             differs = R.compare(str(dos / 'STATE.OUT'), str(work / 'old/STATE.OUT'), quiet=True)
         assert differs, 'The old multiplication unexpectedly matched DOS'
@@ -161,6 +204,8 @@ def child(tree, work, game, backend, negative):
 
 
 def main():
+    if not __debug__:
+        raise SystemExit('Replay checks require Python assertions enabled.')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--game', choices=('uw1', 'uw2'), required=True)
     parser.add_argument('--work', type=Path, help='New output directory; retains local game-derived evidence.')

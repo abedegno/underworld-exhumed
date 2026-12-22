@@ -108,14 +108,23 @@ For UW2, use `uw2/.venv/bin/python` when its dependencies are installed there.
 It needs the usual native dependencies, the game data, Turbo C++/TASM and DOSBox-X.
 The accuracy workflows run this check for each game on Linux.
 `python3 tools/aiturncheck.py --dos` separately compares 168 creature-turning cases
-per game with Turbo C, including negative direction components. Without `--dos`
+per game with Turbo C, including negative direction components. It also checks
+21 path directions and 63 vertical aiming cases per game, plus 45 UW2 homing
+dart pitches. The dart probe supplies a single target and holds horizontal
+steering constant. Without `--dos`
 it checks the committed transcripts using AddressSanitizer and the shift sanitizer.
 
 The checker copies the working sources and exact-build linker inputs into a disposable
 workspace. It forces rolled damage 160 and power 255 only on player-to-creature hits
 in that copy. It then runs real melee attacks through armour, health and effects,
 compares the complete DOS/native replay checkpoints using the usual relocation masks,
-and checks that each target retains its health. `--negative` restores the old product
+and requires three hits on the expected creature, with unchanged health
+(UW1 object 197 at 11 HP, UW2 object 254 at 117 HP). The last checkpoint must
+be the end of the recording, with 27 checkpoints in UW1 and 33 in UW2.
+At each hit, the probe also turns a scratch object through eight cases with
+the game’s real square root and angle functions and checks the DOS headings.
+The standalone arithmetic probe uses adapters for those functions.
+`--negative` restores the old product
 in the disposable native build and requires both a health change and a replay mismatch.
 This is a controlled integration fixture, not evidence of a naturally occurring roll.
 The fixture is never applied to a shipped build.

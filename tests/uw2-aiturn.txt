@@ -1,3 +1,4 @@
+aim -3,25 direction=0 spell=1 missile=7 stationary=1
 vector=-3,25 facing=0 components=32767,-3932 done=0 heading=1 fine=7
 vector=-3,25 facing=1 components=32767,-3932 done=0 heading=0 fine=7
 vector=-3,25 facing=2 components=32767,-3932 done=1 heading=1 fine=14
@@ -6,6 +7,7 @@ vector=-3,25 facing=4 components=32767,-3932 done=0 heading=3 fine=7
 vector=-3,25 facing=5 components=32767,-3932 done=1 heading=5 fine=14
 vector=-3,25 facing=6 components=32767,-3932 done=0 heading=7 fine=7
 vector=-3,25 facing=7 components=32767,-3932 done=0 heading=6 fine=7
+aim 3,25 direction=0 spell=1 missile=7 stationary=1
 vector=3,25 facing=0 components=32767,3932 done=0 heading=1 fine=7
 vector=3,25 facing=1 components=32767,3932 done=0 heading=0 fine=7
 vector=3,25 facing=2 components=32767,3932 done=1 heading=1 fine=14
@@ -14,6 +16,7 @@ vector=3,25 facing=4 components=32767,3932 done=0 heading=3 fine=7
 vector=3,25 facing=5 components=32767,3932 done=1 heading=5 fine=14
 vector=3,25 facing=6 components=32767,3932 done=0 heading=7 fine=7
 vector=3,25 facing=7 components=32767,3932 done=0 heading=6 fine=7
+aim -3,-25 direction=4 spell=-1 missile=5 stationary=-1
 vector=-3,-25 facing=0 components=-32768,-3932 done=0 heading=1 fine=7
 vector=-3,-25 facing=1 components=-32768,-3932 done=0 heading=0 fine=7
 vector=-3,-25 facing=2 components=-32768,-3932 done=1 heading=1 fine=14
@@ -22,6 +25,7 @@ vector=-3,-25 facing=4 components=-32768,-3932 done=0 heading=3 fine=7
 vector=-3,-25 facing=5 components=-32768,-3932 done=1 heading=5 fine=14
 vector=-3,-25 facing=6 components=-32768,-3932 done=0 heading=7 fine=7
 vector=-3,-25 facing=7 components=-32768,-3932 done=0 heading=6 fine=7
+aim 3,-25 direction=4 spell=-1 missile=5 stationary=-1
 vector=3,-25 facing=0 components=-32768,3932 done=0 heading=1 fine=7
 vector=3,-25 facing=1 components=-32768,3932 done=0 heading=0 fine=7
 vector=3,-25 facing=2 components=-32768,3932 done=1 heading=1 fine=14
@@ -30,6 +34,7 @@ vector=3,-25 facing=4 components=-32768,3932 done=0 heading=3 fine=7
 vector=3,-25 facing=5 components=-32768,3932 done=1 heading=5 fine=14
 vector=3,-25 facing=6 components=-32768,3932 done=0 heading=7 fine=7
 vector=3,-25 facing=7 components=-32768,3932 done=0 heading=6 fine=7
+aim -25,3 direction=6 spell=0 missile=6 stationary=0
 vector=-25,3 facing=0 components=3932,-32768 done=0 heading=1 fine=7
 vector=-25,3 facing=1 components=3932,-32768 done=0 heading=0 fine=7
 vector=-25,3 facing=2 components=3932,-32768 done=1 heading=1 fine=14
@@ -38,6 +43,7 @@ vector=-25,3 facing=4 components=3932,-32768 done=0 heading=3 fine=7
 vector=-25,3 facing=5 components=3932,-32768 done=1 heading=5 fine=14
 vector=-25,3 facing=6 components=3932,-32768 done=0 heading=7 fine=7
 vector=-25,3 facing=7 components=3932,-32768 done=0 heading=6 fine=7
+aim 25,3 direction=2 spell=0 missile=6 stationary=0
 vector=25,3 facing=0 components=3932,32767 done=0 heading=1 fine=7
 vector=25,3 facing=1 components=3932,32767 done=0 heading=0 fine=7
 vector=25,3 facing=2 components=3932,32767 done=1 heading=1 fine=14
@@ -46,6 +52,7 @@ vector=25,3 facing=4 components=3932,32767 done=0 heading=3 fine=7
 vector=25,3 facing=5 components=3932,32767 done=1 heading=5 fine=14
 vector=25,3 facing=6 components=3932,32767 done=0 heading=7 fine=7
 vector=25,3 facing=7 components=3932,32767 done=0 heading=6 fine=7
+aim -25,-3 direction=6 spell=0 missile=6 stationary=0
 vector=-25,-3 facing=0 components=-3932,-32768 done=0 heading=1 fine=7
 vector=-25,-3 facing=1 components=-3932,-32768 done=0 heading=0 fine=7
 vector=-25,-3 facing=2 components=-3932,-32768 done=1 heading=1 fine=14
@@ -54,6 +61,7 @@ vector=-25,-3 facing=4 components=-3932,-32768 done=0 heading=3 fine=7
 vector=-25,-3 facing=5 components=-3932,-32768 done=1 heading=5 fine=14
 vector=-25,-3 facing=6 components=-3932,-32768 done=0 heading=7 fine=7
 vector=-25,-3 facing=7 components=-3932,-32768 done=0 heading=6 fine=7
+aim 25,-3 direction=2 spell=0 missile=6 stationary=0
 vector=25,-3 facing=0 components=-3932,32767 done=0 heading=1 fine=7
 vector=25,-3 facing=1 components=-3932,32767 done=0 heading=0 fine=7
 vector=25,-3 facing=2 components=-3932,32767 done=1 heading=1 fine=14
@@ -62,6 +70,7 @@ vector=25,-3 facing=4 components=-3932,32767 done=0 heading=3 fine=7
 vector=25,-3 facing=5 components=-3932,32767 done=1 heading=5 fine=14
 vector=25,-3 facing=6 components=-3932,32767 done=0 heading=7 fine=7
 vector=25,-3 facing=7 components=-3932,32767 done=0 heading=6 fine=7
+aim -1,1 direction=7 spell=0 missile=0 stationary=0
 vector=-1,1 facing=0 components=32767,-32768 done=0 heading=1 fine=7
 vector=-1,1 facing=1 components=32767,-32768 done=0 heading=0 fine=7
 vector=-1,1 facing=2 components=32767,-32768 done=1 heading=1 fine=14
@@ -70,6 +79,7 @@ vector=-1,1 facing=4 components=32767,-32768 done=0 heading=3 fine=7
 vector=-1,1 facing=5 components=32767,-32768 done=1 heading=5 fine=14
 vector=-1,1 facing=6 components=32767,-32768 done=0 heading=7 fine=7
 vector=-1,1 facing=7 components=32767,-32768 done=0 heading=6 fine=7
+aim 1,1 direction=1 spell=0 missile=0 stationary=0
 vector=1,1 facing=0 components=32767,32767 done=0 heading=1 fine=7
 vector=1,1 facing=1 components=32767,32767 done=0 heading=0 fine=7
 vector=1,1 facing=2 components=32767,32767 done=1 heading=1 fine=14
@@ -78,6 +88,7 @@ vector=1,1 facing=4 components=32767,32767 done=0 heading=3 fine=7
 vector=1,1 facing=5 components=32767,32767 done=1 heading=5 fine=14
 vector=1,1 facing=6 components=32767,32767 done=0 heading=7 fine=7
 vector=1,1 facing=7 components=32767,32767 done=0 heading=6 fine=7
+aim -1,-1 direction=5 spell=0 missile=0 stationary=0
 vector=-1,-1 facing=0 components=-32768,-32768 done=0 heading=1 fine=7
 vector=-1,-1 facing=1 components=-32768,-32768 done=0 heading=0 fine=7
 vector=-1,-1 facing=2 components=-32768,-32768 done=1 heading=1 fine=14
@@ -86,6 +97,7 @@ vector=-1,-1 facing=4 components=-32768,-32768 done=0 heading=3 fine=7
 vector=-1,-1 facing=5 components=-32768,-32768 done=1 heading=5 fine=14
 vector=-1,-1 facing=6 components=-32768,-32768 done=0 heading=7 fine=7
 vector=-1,-1 facing=7 components=-32768,-32768 done=0 heading=6 fine=7
+aim 1,-1 direction=3 spell=0 missile=0 stationary=0
 vector=1,-1 facing=0 components=-32768,32767 done=0 heading=1 fine=7
 vector=1,-1 facing=1 components=-32768,32767 done=0 heading=0 fine=7
 vector=1,-1 facing=2 components=-32768,32767 done=1 heading=1 fine=14
@@ -94,6 +106,7 @@ vector=1,-1 facing=4 components=-32768,32767 done=0 heading=3 fine=7
 vector=1,-1 facing=5 components=-32768,32767 done=1 heading=5 fine=14
 vector=1,-1 facing=6 components=-32768,32767 done=0 heading=7 fine=7
 vector=1,-1 facing=7 components=-32768,32767 done=0 heading=6 fine=7
+aim 0,25 direction=0 spell=1 missile=7 stationary=1
 vector=0,25 facing=0 components=32767,0 done=0 heading=1 fine=7
 vector=0,25 facing=1 components=32767,0 done=0 heading=0 fine=7
 vector=0,25 facing=2 components=32767,0 done=1 heading=1 fine=14
@@ -102,6 +115,7 @@ vector=0,25 facing=4 components=32767,0 done=0 heading=3 fine=7
 vector=0,25 facing=5 components=32767,0 done=1 heading=5 fine=14
 vector=0,25 facing=6 components=32767,0 done=0 heading=7 fine=7
 vector=0,25 facing=7 components=32767,0 done=0 heading=6 fine=7
+aim 25,0 direction=2 spell=0 missile=6 stationary=0
 vector=25,0 facing=0 components=0,32767 done=0 heading=1 fine=7
 vector=25,0 facing=1 components=0,32767 done=0 heading=0 fine=7
 vector=25,0 facing=2 components=0,32767 done=1 heading=1 fine=14
@@ -110,6 +124,7 @@ vector=25,0 facing=4 components=0,32767 done=0 heading=3 fine=7
 vector=25,0 facing=5 components=0,32767 done=1 heading=5 fine=14
 vector=25,0 facing=6 components=0,32767 done=0 heading=7 fine=7
 vector=25,0 facing=7 components=0,32767 done=0 heading=6 fine=7
+aim 0,-25 direction=4 spell=-1 missile=5 stationary=-1
 vector=0,-25 facing=0 components=-32768,0 done=0 heading=1 fine=7
 vector=0,-25 facing=1 components=-32768,0 done=0 heading=0 fine=7
 vector=0,-25 facing=2 components=-32768,0 done=1 heading=1 fine=14
@@ -118,6 +133,7 @@ vector=0,-25 facing=4 components=-32768,0 done=0 heading=3 fine=7
 vector=0,-25 facing=5 components=-32768,0 done=1 heading=5 fine=14
 vector=0,-25 facing=6 components=-32768,0 done=0 heading=7 fine=7
 vector=0,-25 facing=7 components=-32768,0 done=0 heading=6 fine=7
+aim -25,0 direction=6 spell=0 missile=6 stationary=0
 vector=-25,0 facing=0 components=0,-32768 done=0 heading=1 fine=7
 vector=-25,0 facing=1 components=0,-32768 done=0 heading=0 fine=7
 vector=-25,0 facing=2 components=0,-32768 done=1 heading=1 fine=14
@@ -126,6 +142,7 @@ vector=-25,0 facing=4 components=0,-32768 done=0 heading=3 fine=7
 vector=-25,0 facing=5 components=0,-32768 done=1 heading=5 fine=14
 vector=-25,0 facing=6 components=0,-32768 done=0 heading=7 fine=7
 vector=-25,0 facing=7 components=0,-32768 done=0 heading=6 fine=7
+aim 0,0 direction=4 spell=-15 missile=-15 stationary=-15
 vector=0,0 facing=0 components=12345,12345 done=1 heading=0 fine=7
 vector=0,0 facing=1 components=12345,12345 done=1 heading=1 fine=7
 vector=0,0 facing=2 components=12345,12345 done=1 heading=2 fine=7
@@ -134,6 +151,7 @@ vector=0,0 facing=4 components=12345,12345 done=1 heading=4 fine=7
 vector=0,0 facing=5 components=12345,12345 done=1 heading=5 fine=7
 vector=0,0 facing=6 components=12345,12345 done=1 heading=6 fine=7
 vector=0,0 facing=7 components=12345,12345 done=1 heading=7 fine=7
+aim -120,120 direction=6 spell=1 missile=43 stationary=1
 vector=-120,120 facing=0 components=23267,-23267 done=0 heading=1 fine=7
 vector=-120,120 facing=1 components=23267,-23267 done=0 heading=0 fine=7
 vector=-120,120 facing=2 components=23267,-23267 done=1 heading=1 fine=14
@@ -142,6 +160,7 @@ vector=-120,120 facing=4 components=23267,-23267 done=0 heading=3 fine=7
 vector=-120,120 facing=5 components=23267,-23267 done=1 heading=5 fine=14
 vector=-120,120 facing=6 components=23267,-23267 done=0 heading=7 fine=7
 vector=-120,120 facing=7 components=23267,-23267 done=0 heading=6 fine=7
+aim 120,120 direction=0 spell=1 missile=43 stationary=1
 vector=120,120 facing=0 components=23267,23267 done=0 heading=1 fine=7
 vector=120,120 facing=1 components=23267,23267 done=0 heading=0 fine=7
 vector=120,120 facing=2 components=23267,23267 done=1 heading=1 fine=14
@@ -150,6 +169,7 @@ vector=120,120 facing=4 components=23267,23267 done=0 heading=3 fine=7
 vector=120,120 facing=5 components=23267,23267 done=1 heading=5 fine=14
 vector=120,120 facing=6 components=23267,23267 done=0 heading=7 fine=7
 vector=120,120 facing=7 components=23267,23267 done=0 heading=6 fine=7
+aim -120,-120 direction=4 spell=-1 missile=41 stationary=-1
 vector=-120,-120 facing=0 components=-23267,-23267 done=0 heading=1 fine=7
 vector=-120,-120 facing=1 components=-23267,-23267 done=0 heading=0 fine=7
 vector=-120,-120 facing=2 components=-23267,-23267 done=1 heading=1 fine=14
@@ -158,6 +178,7 @@ vector=-120,-120 facing=4 components=-23267,-23267 done=0 heading=3 fine=7
 vector=-120,-120 facing=5 components=-23267,-23267 done=1 heading=5 fine=14
 vector=-120,-120 facing=6 components=-23267,-23267 done=0 heading=7 fine=7
 vector=-120,-120 facing=7 components=-23267,-23267 done=0 heading=6 fine=7
+aim 120,-120 direction=2 spell=-1 missile=41 stationary=-1
 vector=120,-120 facing=0 components=-23267,23267 done=0 heading=1 fine=7
 vector=120,-120 facing=1 components=-23267,23267 done=0 heading=0 fine=7
 vector=120,-120 facing=2 components=-23267,23267 done=1 heading=1 fine=14
@@ -166,3 +187,48 @@ vector=120,-120 facing=4 components=-23267,23267 done=0 heading=3 fine=7
 vector=120,-120 facing=5 components=-23267,23267 done=1 heading=5 fine=14
 vector=120,-120 facing=6 components=-23267,23267 done=0 heading=7 fine=7
 vector=120,-120 facing=7 components=-23267,23267 done=0 heading=6 fine=7
+dart distance=1 height=-60 pitch=4
+dart distance=1 height=-25 pitch=4
+dart distance=1 height=-24 pitch=4
+dart distance=1 height=-1 pitch=5
+dart distance=1 height=0 pitch=16
+dart distance=1 height=1 pitch=16
+dart distance=1 height=24 pitch=16
+dart distance=1 height=25 pitch=16
+dart distance=1 height=60 pitch=17
+dart distance=11 height=-60 pitch=4
+dart distance=11 height=-25 pitch=4
+dart distance=11 height=-24 pitch=4
+dart distance=11 height=-1 pitch=5
+dart distance=11 height=0 pitch=16
+dart distance=11 height=1 pitch=16
+dart distance=11 height=24 pitch=16
+dart distance=11 height=25 pitch=16
+dart distance=11 height=60 pitch=17
+dart distance=12 height=-60 pitch=29
+dart distance=12 height=-25 pitch=29
+dart distance=12 height=-24 pitch=29
+dart distance=12 height=-1 pitch=30
+dart distance=12 height=0 pitch=16
+dart distance=12 height=1 pitch=16
+dart distance=12 height=24 pitch=16
+dart distance=12 height=25 pitch=16
+dart distance=12 height=60 pitch=16
+dart distance=16 height=-60 pitch=29
+dart distance=16 height=-25 pitch=29
+dart distance=16 height=-24 pitch=29
+dart distance=16 height=-1 pitch=30
+dart distance=16 height=0 pitch=16
+dart distance=16 height=1 pitch=16
+dart distance=16 height=24 pitch=16
+dart distance=16 height=25 pitch=16
+dart distance=16 height=60 pitch=16
+dart distance=23 height=-60 pitch=29
+dart distance=23 height=-25 pitch=29
+dart distance=23 height=-24 pitch=29
+dart distance=23 height=-1 pitch=30
+dart distance=23 height=0 pitch=16
+dart distance=23 height=1 pitch=16
+dart distance=23 height=24 pitch=16
+dart distance=23 height=25 pitch=16
+dart distance=23 height=60 pitch=16

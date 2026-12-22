@@ -752,24 +752,24 @@ int far beeline(int x1, int y1, int x2, int y2) {
     if (dx >= dy) {
         if (dx >= -dy) {
             major = &x; minor = &y;
-            slope = ((int32)dy << 7) / dx;
+            slope = ((int32)dy * 128) / dx;
             step = 1;
             side = dy > 0 ? 1 : -1;
         } else {
             major = &y; minor = &x;
-            slope = ((int32)dx << 7) / dy;
+            slope = ((int32)dx * 128) / dy;
             step = -1;
             side = dx > 0 ? 1 : -1;
         }
     } else {
         if (dx >= -dy) {
             major = &y; minor = &x;
-            slope = ((int32)dx << 7) / dy;
+            slope = ((int32)dx * 128) / dy;
             step = 1;
             side = dx > 0 ? 1 : -1;
         } else {
             major = &x; minor = &y;
-            slope = ((int32)dy << 7) / dx;
+            slope = ((int32)dy * 128) / dx;
             step = -1;
             side = dy > 0 ? 1 : -1;
         }
@@ -1074,8 +1074,8 @@ void far do_that_jump_kinda_thing(struct PathRec far *path) {
 /* The nearest of the 8 headings (0 is +y, counting clockwise towards +x) for the vector
    (x, y). */
 unsigned char far deltatotheta(char x, char y) {
-    char dx = x << 1;
-    char dy = y << 1;
+    char dx = x * 2;
+    char dy = y * 2;
     if (y > dx) {
         if (x > -(int)dy) return y > -(int)dx ? 0 : 7;
         else return x > dy ? 5 : 6;
