@@ -124,7 +124,8 @@ char far sp_fear(int x, int y, struct Object far *target, struct Tile far *tile,
 void far print_monster(unsigned char dir, unsigned char n);
 
 /* SPELLS.C: the routines UW2 moved to SPELLS2.C */
-char far sp_true_sight(struct Object far *caster, struct Object far *target);
+char far sp_true_sight(int x, int y, struct Object far *target, struct Tile far *tile,
+                       unsigned char src);
 char far tremor_area(int x, int y, struct Object far *target, struct Tile far *tile,
                      unsigned char src);
 void far creat_spell(struct Object far *caster, char which);

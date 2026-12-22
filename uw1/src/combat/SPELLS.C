@@ -280,7 +280,8 @@ struct Object far * far build_new_obj(int item, struct Tile far *tile)
 /* Reveal, one object: a container or object with a hidden trap trigger (MAJOR_TRAP minor 2
    class 3) has it set off with the player's Search skill raised to 45 for the call, so
    the hidden thing shows itself (inferred from UseTrigger's how 5). */
-char far sp_true_sight(struct Object far *caster, struct Object far *target)
+char far sp_true_sight(int x, int y, struct Object far *target, struct Tile far *tile,
+                       unsigned char src)
 {
     union Link far *head;
     struct Object far *trig;
@@ -533,7 +534,7 @@ void far gronk_whoami(int whoami, char all, NEARPTR arg,
 /* The per-square handlers of the area spells (class 6, minors 1..4) and of the spells on
    a critter in front of the player (class 7, minors 1..5). */
 SpellFn area_spells[4] = {
-    (SpellFn)sp_true_sight, sp_sheet_light, sp_confusion, sp_meteor
+    sp_true_sight, sp_sheet_light, sp_confusion, sp_meteor
 };
 
 SpellFn area1_spells[5] = {
