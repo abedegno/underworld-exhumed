@@ -117,7 +117,8 @@ char far sp_meteor(int x, int y, struct Object far *target, struct Tile far *til
                    unsigned char src);
 char far sp_poison(int x, int y, struct Object far *target, struct Tile far *tile,
                    unsigned char src);
-char far sp_charm(int x, int y, struct Object far *target);
+char far sp_charm(int x, int y, struct Object far *target,
+                  struct Tile far *tile, unsigned char src);
 char far sp_confusion(int x, int y, struct Object far *target, struct Tile far *tile,
                       unsigned char src);
 char far sp_fear(int x, int y, struct Object far *target, struct Tile far *tile, unsigned char src);

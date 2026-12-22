@@ -1,0 +1,105 @@
+uw1/src/combat/SPELLS.C	void (*)(struct Object *, int, unsigned char)	ActorFn	1
+uw1/src/conv/BABL.C	int (*)(int16 *)	void (*)()	9
+uw1/src/conv/BABL.C	int (*)(void)	void (*)()	1
+uw1/src/conv/BABL.C	void (*)()	int (*)(int16 *)	1
+uw1/src/conv/BABL.C	void (*)()	void (*)(char *)	2
+uw1/src/conv/BABLHACK.C	char (*)(struct Object *, int)	WhoamiFn	1
+uw1/src/conv/CONVERSE.C	char (*)(char *, int, int)	ArtMoveFn	5
+uw1/src/conv/CONVERSE.C	char *(*)(int)	ArtAllocFn	5
+uw1/src/conv/CONVERSE.C	int (*)(int16 *)	BablFn	27
+uw1/src/conv/CONVERSE.C	int (*)(void)	BablFn	1
+uw1/src/conv/CONVERSE.C	void (*)(char *)	BablFn	2
+uw1/src/conv/CONVERSE.C	void (*)(int16 *)	BablFn	7
+uw1/src/conv/CONVERSE.C	void (*)(void)	BablFn	5
+uw1/src/event/WORLDEV.C	unsigned char (*)(struct Object *)	WhoamiFn	1
+uw1/src/game/CHARGEN.C	int (*)(unsigned char *, int, int)	ArtMoveFn	1
+uw1/src/game/CHARGEN.C	unsigned char *(*)(int)	ArtAllocFn	1
+uw1/src/game/PLAYER.C	char (*)(int)	void (*)()	1
+uw1/src/game/PLAYER.C	char (*)(uint16 *)	unsigned char (*)()	1
+uw1/src/game/PLAYER.C	void (*)(int)	InputFn	82
+uw1/src/game/PLAYER.C	void (*)(void)	InputFn	10
+uw1/src/game/UWEDIT.C	unsigned char (*)(void)	void (*)()	1
+uw1/src/game/UWEDIT.C	void (*)(int)	InputFn	2
+uw1/src/gfx/LOADGR.C	unsigned char (*)(unsigned char *, int, int)	ArtMoveFn	3
+uw1/src/gfx/LOADGR.C	void *(*)(unsigned int)	void *(*)(int)	3
+uw1/src/gfx/LOADGR.C	void *(*)(void)	void *(*)(int)	5
+uw1/src/inv/INVPANEL.C	void (*)(void)	InputFn	1
+uw1/src/motion/PHYSICS.C	char (*)(uint16 *)	unsigned char (*)(uint16 *)	1
+uw1/src/obj/OBJCLASS.C	struct Creature *(*)(void)	char *(*)(void)	1
+uw1/src/obj/OBJCLASS.C	unsigned char *(*)(void)	char *(*)(void)	1
+uw1/src/obj/USEITEMS.C	char (*)(struct Object *, int)	WhoamiFn	1
+uw1/src/obj/USEITEMS.C	void (*)(struct Object *)	void (*)()	2
+uw1/src/obj/USEITEMS.C	void (*)(struct Object *, char)	void (*)()	4
+uw1/src/obj/USEITEMS.C	void (*)(struct Object *, char, char)	void (*)()	4
+uw1/src/sys/DEBUG.C	void (*)(void)	InputFn	1
+uw1/src/ui/AUTOMAP.C	void (*)(int)	InputFn	4
+uw1/src/ui/AUTOMAP.C	void (*)(void)	InputFn	1
+uw1/src/ui/INTERACT.C	void (*)(int)	InputFn	2
+uw1/src/ui/INTERACT.C	void (*)(void)	InputFn	3
+uw1/src/ui/MAINMENU.C	int (*)(struct Bitmap *, int, int)	ArtMoveFn	1
+uw1/src/ui/MAINMENU.C	unsigned char *(*)(int)	ArtAllocFn	1
+uw1/src/ui/PANELS.C	char (*)(unsigned char *, int, int)	ArtMoveFn	1
+uw1/src/ui/PANELS.C	unsigned char *(*)(int)	ArtAllocFn	1
+uw1/src/ui/PANELS.C	void (*)(void)	void (*)(int)	5
+uw2/src/combat/SPELLS.C	int (*)(int, int, int16 *)	AreaMapFn	1
+uw2/src/combat/SPELLS.C	void (*)(struct Object *)	ActorFn	1
+uw2/src/combat/SPELLS.C	void (*)(struct Object *, int, unsigned char)	ActorFn	1
+uw2/src/conv/BABL.C	int (*)(int16 *)	void (*)()	9
+uw2/src/conv/BABL.C	int (*)(void)	void (*)()	1
+uw2/src/conv/BABL.C	void (*)()	int (*)(int16 *)	1
+uw2/src/conv/BABL.C	void (*)()	void (*)(char *)	2
+uw2/src/conv/BABLHACK.C	char (*)(struct Object *, char)	WhoamiFn	1
+uw2/src/conv/BABLHACK.C	char (*)(struct Object *, int)	WhoamiFn	2
+uw2/src/conv/CONVERSE.C	char *(*)(int)	ArtAllocFn	7
+uw2/src/conv/CONVERSE.C	int (*)(char *, int, int)	ArtMoveFn	7
+uw2/src/conv/CONVERSE.C	int (*)(int16 *)	BablFn	32
+uw2/src/conv/CONVERSE.C	int (*)(void)	BablFn	2
+uw2/src/conv/CONVERSE.C	void (*)(char *)	BablFn	2
+uw2/src/conv/CONVERSE.C	void (*)(int16 *)	BablFn	10
+uw2/src/conv/CONVERSE.C	void (*)(void)	BablFn	5
+uw2/src/critter/PATHFIND.C	unsigned char (*)(struct Phys *)	unsigned char (*)(uint16 *)	4
+uw2/src/event/SCDEVENT.C	char (*)(char *)	SCDEventFn	9
+uw2/src/event/SCDEVENT.C	char (*)(struct Object *, int)	char (*)(struct Object *, NEARPTR)	1
+uw2/src/event/SCDEVENT.C	char (*)(struct Object *, unsigned char *)	char (*)(struct Object *, NEARPTR)	6
+uw2/src/event/SCDEVENT.C	char (*)(void)	SCDEventFn	4
+uw2/src/event/SCDEVENT.C	int (*)(struct Object *)	char (*)(struct Object *, NEARPTR)	1
+uw2/src/event/SCDEVENT.C	void (*)(unsigned char *)	SCDEventFn	1
+uw2/src/event/WORLDEV.C	char (*)(struct Object *)	WhoamiFn	2
+uw2/src/event/WORLDEV.C	char (*)(struct Object *, int)	char (*)(struct Object *, NEARPTR)	2
+uw2/src/event/WORLDEV.C	char (*)(struct Object *, int16 *)	WhoamiFn	1
+uw2/src/event/WORLDEV.C	unsigned char (*)(struct Object *)	WhoamiFn	1
+uw2/src/game/CHARGEN.C	int (*)(unsigned char *, int, int)	ArtMoveFn	1
+uw2/src/game/CHARGEN.C	unsigned char *(*)(int)	ArtAllocFn	1
+uw2/src/game/PLAYER.C	char (*)(int)	void (*)()	1
+uw2/src/game/PLAYER.C	char (*)(uint16 *)	unsigned char (*)()	1
+uw2/src/game/PLAYER.C	void (*)(char *)	InputFn	1
+uw2/src/game/PLAYER.C	void (*)(int)	InputFn	83
+uw2/src/game/PLAYER.C	void (*)(void)	InputFn	10
+uw2/src/game/UWEDIT.C	unsigned char (*)(void)	void (*)()	1
+uw2/src/game/UWEDIT.C	void (*)(int)	InputFn	1
+uw2/src/game/UWEDIT.C	void (*)(void)	InputFn	1
+uw2/src/gfx/LOADGR.C	unsigned char (*)(unsigned char *, int, int)	ArtMoveFn	3
+uw2/src/gfx/LOADGR.C	void *(*)(unsigned int)	void *(*)(int)	3
+uw2/src/gfx/LOADGR.C	void *(*)(void)	void *(*)(int)	5
+uw2/src/inv/INVPANEL.C	void (*)(void)	InputFn	1
+uw2/src/motion/PHYSICS.C	char (*)(uint16 *)	unsigned char (*)(uint16 *)	1
+uw2/src/obj/OBJCLASS.C	struct Creature *(*)(void)	char *(*)(void)	1
+uw2/src/obj/OBJCLASS.C	unsigned char *(*)(void)	char *(*)(void)	1
+uw2/src/obj/OBJUSE.C	void (*)(struct Object *, unsigned char)	void (*)()	2
+uw2/src/obj/USEITEMS.C	void (*)(struct Object *)	void (*)()	1
+uw2/src/obj/USEITEMS.C	void (*)(struct Object *, char)	void (*)()	1
+uw2/src/obj/USEITEMS.C	void (*)(struct Object *, char, unsigned char)	void (*)()	1
+uw2/src/obj/USEITEMS.C	void (*)(struct Object *, unsigned char, char)	void (*)()	1
+uw2/src/obj/USEITEMS.C	void (*)(struct Object *, unsigned char, unsigned char)	void (*)()	2
+uw2/src/sys/DEBUG.C	void (*)(void)	InputFn	2
+uw2/src/ui/AUTOMAP.C	void (*)(int)	InputFn	6
+uw2/src/ui/AUTOMAP.C	void (*)(void)	InputFn	1
+uw2/src/ui/GAMESCR.C	void (*)(int)	InputFn	1
+uw2/src/ui/GAMESCR.C	void (*)(void)	InputFn	3
+uw2/src/ui/ICONS.C	void (*)(int)	InputFn	1
+uw2/src/ui/MAINMENU.C	char (*)(int, int)	AreaMapFn	1
+uw2/src/ui/MAINMENU.C	int (*)(unsigned char *, int, int)	ArtMoveFn	1
+uw2/src/ui/MAINMENU.C	unsigned char *(*)(int)	ArtAllocFn	1
+uw2/src/ui/PANELS.C	char (*)(unsigned char *, int, int)	ArtMoveFn	1
+uw2/src/ui/PANELS.C	unsigned char *(*)(int)	ArtAllocFn	1
+uw2/src/ui/PANELS.C	void (*)(void)	void (*)(int)	5

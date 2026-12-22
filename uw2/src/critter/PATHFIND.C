@@ -201,8 +201,8 @@ unsigned char far move_me_joe(void) {
 }
 /* process_area callback for check_homing: remember the object nearest the dart
    (htarget, by fine Manhattan distance). */
-unsigned char far store_targ(int unused1, int unused2,
-                                                      struct Object far *target) {
+char far store_targ(int unused1, int unused2, struct Object far *target,
+                    struct Tile far *tile, unsigned char src) {
     int x = (OBJ_HOMEX(target) << 3)
           + OBJ_FINEX(target);
     int y;
@@ -258,7 +258,7 @@ void far check_homing(void) {
     proj_ycoord = (OBJ_HOMEY(meptr) << 3)
         + OBJ_FINEY(meptr);
     process_area(1, meptr->last_hit,
-        (SpellFn)store_targ, 0,
+        store_targ, 0,
         xhome, yhome, width, height);
     if (htarget > 0) {
         struct Object far *target;

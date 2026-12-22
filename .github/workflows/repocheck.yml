@@ -22,3 +22,5 @@ jobs:
         with:
           node-version: "22"
       - run: make repocheck
+      - name: Check callback signatures in both games
+        run: CLANG=clang-18 python3 tools/callbackcheck.py
