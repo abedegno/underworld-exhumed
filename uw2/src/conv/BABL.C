@@ -589,6 +589,13 @@ char far * far convert_string(char far *text)
         return text;
     capacity = (str_len(text) + 0x40) * 2;
     buffer = bab_malloc((int32)capacity);
+#ifndef __TURBOC__
+    /* The host substitutes a real buffer for DOS's null far pointer. Arithmetic
+       against the failed allocation then faults before the low-memory error can
+       be reported. Stop through the game's existing allocation failure path. */
+    if (buffer == 0)
+        pfatal_code(4);
+#endif
     s = text;
     out = FARNULLTRAP(buffer);  /* not checked: 0 when the heap is full */
     while (*s != 0) {
