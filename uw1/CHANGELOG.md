@@ -2,6 +2,10 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw1-vX.Y.Z`.
 
+## 1.0.4 (22 December 2026)
+
+- **Fixed:** casting Reveal from runes or reading a Scroll of Reveal could crash the game as soon as the spell found an object to check. Existing saves work without changes.
+
 ## 1.0.3 (15 November 2026)
 
 - **Fixed:** the port stopped with a host fault as soon as the player arrived in the Ethereal Void (level 9) after destroying the last talisman, so the game could not be finished. The Slasher of Veils there is set to follow a target it does not have, and the original reads that target from memory a DOS program does not own; the port now reads what DOS reads there, so the Slasher does as it did in DOS.

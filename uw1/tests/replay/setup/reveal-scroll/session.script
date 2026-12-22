@@ -1,0 +1,28 @@
+# Create the default Avatar with a Reveal scroll (spell 41) in the first pack slot.
+# Save in slot I so the actual casting runs without cheats in DOS and the port.
+9000 key esc
+12000 key esc
+15000 key enter        # Create Character
+18000 key enter        # every default: sex, handedness, class, the skills, the portrait,
+20000 key enter        # the difficulty
+22000 key enter
+24000 key enter
+26000 key enter
+28000 key enter
+30000 key enter
+32000 key enter
+34000 key a            # the name
+34200 key v
+34400 key a
+34600 key t
+34800 key a
+35000 key r
+36000 key enter
+38000 key enter        # Yes
+44000 cheat give 0x138 1 40 spell 41
+47000 down ctrl
+47100 key s
+47300 up ctrl
+49000 key enter
+50500 key r
+52000 key enter

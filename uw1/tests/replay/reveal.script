@@ -1,0 +1,9 @@
+# Load slot I and use the Reveal scroll. Passing y as the target crashed the port
+# on the first object in the area (#33, #35).
+9000 key esc
+12000 key enter
+15000 key enter
+19000 move 250 92
+19300 mdown 250 92 left
+19500 mup 250 92 left
+23000 move 160 100
