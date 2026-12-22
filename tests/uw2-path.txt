@@ -1,0 +1,131 @@
+direct 0,0 result=-1 -
+sight 0,0 11111111
+direct 1,0 result=1 E
+flood 1,0 result=1 E
+sight 1,0 11111111
+direct 0,1 result=1 N
+flood 0,1 result=1 N
+sight 0,1 11111111
+direct 4,4 result=1 ENENENEN
+flood 4,4 result=1 NNNNEEEE
+sight 4,4 11111111
+direct 4,-4 result=1 ESESESES
+flood 4,-4 result=1 EEEESSSS
+sight 4,-4 11111111
+direct -4,4 result=1 NWNWNWNW
+flood -4,4 result=1 NNNNWWWW
+sight -4,4 11111111
+direct -4,-4 result=1 SWSWSWSW
+flood -4,-4 result=1 SSSSWWWW
+sight -4,-4 11111111
+direct 7,3 result=1 EENEENEENE
+flood 7,3 result=1 NNNEEEEEEE
+sight 7,3 11111110
+direct 7,-3 result=1 EESEESEESE
+flood 7,-3 result=1 EEEEEEESSS
+sight 7,-3 11111111
+direct -7,3 result=1 WWNWWNWWNW
+flood -7,3 result=1 NNNWWWWWWW
+sight -7,3 01111111
+direct -7,-3 result=1 WWSWWSWWSW
+flood -7,-3 result=1 SSSWWWWWWW
+sight -7,-3 11111111
+direct 3,7 result=1 NNENNENNEN
+flood 3,7 result=1 NNNNNNNEEE
+sight 3,7 01111111
+direct 3,-7 result=1 SSESSESSES
+flood 3,-7 result=1 EEESSSSSSS
+sight 3,-7 11111110
+direct -3,7 result=1 NNWNNWNNWN
+flood -3,7 result=1 NNNNNNNWWW
+sight -3,7 11111111
+direct -3,-7 result=1 SSWSSWSSWS
+flood -3,-7 result=1 SSSSSSSWWW
+sight -3,-7 11111111
+direct 9,0 result=1 EEEEEEEEE
+flood 9,0 result=1 EEEEEEEEE
+sight 9,0 11111111
+direct 10,0 result=1 EEEEEEEEEE
+flood 10,0 result=1 EEEEEEEEEE
+sight 10,0 11111111
+direct 11,0 result=1 EEEEEEEEEEE
+flood 11,0 result=1 EEEEEEEEEEE
+sight 11,0 00000000
+direct 10,10 result=1 ENENENENENENENENENEN
+flood 10,10 result=1 NNNNNNNNNNEEEEEEEEEE
+sight 10,10 11111111
+direct 11,11 result=1 ENENENENENENENENENENEN
+flood 11,11 result=1 NNNNNNNNNNNEEEEEEEEEEE
+sight 11,11 00000000
+direct -10,0 result=1 WWWWWWWWWW
+flood -10,0 result=1 WWWWWWWWWW
+sight -10,0 11111111
+direct 0,-11 result=1 SSSSSSSSSSS
+flood 0,-11 result=1 SSSSSSSSSSS
+sight 0,-11 00000000
+flood 31,0 result=1 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+flood 32,0 result=1 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+flood 33,0 result=1 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+flood 39,0 result=1 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+flood 40,0 result=1 EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+flood 41,0 result=0 -
+direct 31,31 result=1 ENENENENENENENENENENENENENENENENENENENENENENENENENENENENENENEN
+tile 0 sight=0/0
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+tile 1 sight=1/1
+direct 4,0 result=1 EEEE
+flood 4,0 result=1 EEEE
+tile 2 sight=0/0
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+tile 3 sight=0/0
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+tile 4 sight=0/0
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+tile 5 sight=0/0
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+tile 6 sight=1/1
+direct 4,0 result=1 EEEE
+flood 4,0 result=1 EEEE
+tile 7 sight=1/1
+direct 4,0 result=1 EEEE
+flood 4,0 result=1 EEEE
+tile 8 sight=1/1
+direct 4,0 result=1 EEEE
+flood 4,0 result=1 EEEE
+tile 9 sight=1/1
+direct 4,0 result=1 EEEE
+flood 4,0 result=1 EEEE
+floor 0 sight=1/1/1
+direct 4,0 result=1 EEEE
+flood 4,0 result=1 EEEE
+floor 1 sight=1/1/1
+direct 4,0 result=1 EEEE
+flood 4,0 result=1 EEEE
+floor 2 sight=1/1/1
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+floor 3 sight=1/1/1
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+floor 4 sight=1/1/1
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+floor 5 sight=0/1/1
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+floor 6 sight=0/0/0
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+floor 7 sight=0/0/0
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+floor 8 sight=0/0/0
+direct 4,0 result=0 -
+flood 4,0 result=1 NEEEES
+flood 4,0 result=0 -
+flood 4,0 result=1 NNNEEEESSS

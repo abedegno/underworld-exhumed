@@ -1052,6 +1052,10 @@ unsigned char far add_to_beeline_path(unsigned char x,
     unsigned char y) {
     unsigned char traversable, unused;
     cur_danger = 0;
+#ifndef __TURBOC__
+    /* Reject an overlong route before appending to the full path. */
+    if (pathlen >= sizeof(pathsq) / sizeof(pathsq[0])) return 0;
+#endif
     pathsq[pathlen].x = x;
     pathsq[pathlen].y = y;
     pathlen++;
