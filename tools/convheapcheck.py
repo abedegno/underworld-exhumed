@@ -1,4 +1,4 @@
-"""Compile and run the actual conversation allocators without game assets.
+"""Check conversation allocation and failed text conversion without game assets.
 
 Run from the repository root. Each child imports that game's native compiler flags.
 The C probe includes BABL.C so it can initialise its private heap. Unused functions
@@ -30,6 +30,11 @@ def check(game):
         subprocess.run([os.environ.get('CLANG', 'clang'), *flags,
                         str(ROOT / 'tests/convheap.c'), '-o', exe], check=True)
         subprocess.run([exe], check=True)
+        subprocess.run([os.environ.get('CLANG', 'clang'), *flags,
+                        str(ROOT / 'tests/convstring-oom.c'), '-o', exe], check=True)
+        outcome = subprocess.run([exe])
+        if outcome.returncode != 4:
+            raise SystemExit(f'{game} exhausted conversion exited {outcome.returncode}, expected error 4')
     print(game + ' conversation heap checks passed', flush=True)
 
 

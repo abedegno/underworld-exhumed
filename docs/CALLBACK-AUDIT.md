@@ -87,7 +87,37 @@ Tracing Clang's conversation warnings gives these results.
   flowing through add_to. It is not evidence of an independently reachable failure
   with a valid allocated block.
 
-No new native-only conversation crash was confirmed by this investigation. The
-focused probe covers allocator behaviour. Conversation expansion under exhaustion,
-UW2 buffer relocation during substitution, and malformed script data remain open
-for targeted DOS/native tests. No production conversation code was changed.
+The initial probe covered allocator behaviour only. The follow-up below exercises
+text conversion inside a complete conversation.
+
+
+## Exhausted conversation text conversion
+
+A private instrumented checkout replays each game's existing talk recording. The
+converter uses the synthetic message `Heap probe @C1 tail` and its free list is
+emptied before the conversion allocation. These injections are confined to the
+private test checkout. The shipped talk recording completed without exercising
+this substitution, so the result is a forced exhaustion case, not a crash found
+in ordinary play.
+
+Before the fix both native games faulted during the full conversation. UW2 faulted
+in add_to because the null far pointer's substitute has a real host address while
+buffer remains null. Pointer subtraction therefore cannot give DOS's offset zero.
+UW1 also faulted after starting conversion with the substituted null pointer.
+
+Two UW2 DOS runs exited with the game's error A004 after reaching the same test
+message. UW1 DOS continued through nine conversions and recorded 108 bytes of null
+access diagnostics before returning to DOS. It wrote into interrupt-vector memory.
+The native guard now reports A004 immediately when conversion's allocation fails.
+For UW1 this deliberately replaces DOS memory corruption with a controlled failure.
+It does not attempt to make a full conversation succeed without free memory.
+
+The guard is excluded from Turbo C. Each exact DOS binary gate must still pass.
+Both corrected native full-conversation tests reported A004 without a host fault.
+The focused convstring-oom.c probe includes the production allocator and converter,
+checks that plain text still returns directly with a full heap, and expects error
+4 for substituted text. Its fatal-error adapter exits with that code. Other
+interpreter dependencies are test adapters that fail if the converter uses them
+instead of stopping at the failed allocation. This checks the failure boundary,
+while the complete instrumented replay establishes the actual game error message.
+UW2 buffer relocation and malformed scripts remain separate investigation topics.
