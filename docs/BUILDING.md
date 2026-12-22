@@ -137,6 +137,29 @@ targets, then checks wall reflection and impact. It does not simulate a
 complete flight or apply damage. A native-only case checks that nine
 overlapping objects retain the first eight and the next scan starts empty.
 
+## Save and restore interoperability
+
+After building the game with `make -C uw1 check port` or `make -C uw2 check port`,
+run the corresponding check with the usual game data, toolchain and DOSBox-X.
+
+```sh
+exhume/.venv/bin/python tools/savecheck.py --game uw1
+uw2/.venv/bin/python tools/savecheck.py --game uw2
+```
+
+The DOS replay build and native port each create slot one with the existing
+`items` recording. Each loads the other build's slot one in a new process,
+walks and saves to slot two. They exchange both slots and start again to
+load slot two and turn. The input scripts, recordings and sound settings for
+these last two stages live in each game's `tests/replay/integration/save/`.
+
+The check compares replay checkpoints and every saved file, including UW2's
+`SCD.ARK`. It checks that earlier slots stay unchanged, that slot two has new
+player data and that both builds reload slot two's saved position, facing
+and level.
+The generated saves and state dumps stay in temporary directories. The test
+uses the default game rules without optional enhancements.
+
 ## Controlled combat integration check
 
 After `make -C uw1 check` or `make -C uw2 check`, run

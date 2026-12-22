@@ -1,0 +1,18 @@
+# Load the items save, walk, then save to slot two as "second".
+9000 key esc
+12000 key enter
+15000 key enter
+30000 down w
+30800 up w
+33000 down ctrl
+33100 key s
+33300 up ctrl
+35000 key down
+36000 key enter
+37500 key s
+37700 key e
+37900 key c
+38100 key o
+38300 key n
+38500 key d
+39500 key enter
