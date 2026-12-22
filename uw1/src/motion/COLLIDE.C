@@ -418,17 +418,22 @@ void far obj_coll_check(struct Object far *obj, int link, char x, char y, char i
     struct ComObj com;
     register struct Collision *c;
 
+#ifdef __TURBOC__
     if (curP->found > 8)
+#else
+    /* The ninth overlapping object has no slot in oCollisions. */
+    if (curP->found >= sizeof oCollisions / sizeof oCollisions[0])
+#endif
         return;
     com = ComObjData[OBJ_ITEM(obj)];
     if (com.radius == 4) {
-        x1 = (x0 = x << 3) + 7;
-        y1 = (y0 = y << 3) + 7;
+        x1 = (x0 = x * 8) + 7;
+        y1 = (y0 = y * 8) + 7;
     } else {
         register int r;
 
-        x0 = (x << 3) + OBJ_FINEX(obj);
-        y0 = (y << 3) + OBJ_FINEY(obj);
+        x0 = (x * 8) + OBJ_FINEX(obj);
+        y0 = (y * 8) + OBJ_FINEY(obj);
         r = com.radius;
         if (OBJ_MAJOR(obj) == MAJOR_CREATURE && r > 0 && isnpc)
             r--;
@@ -454,7 +459,7 @@ void far obj_coll_check(struct Object far *obj, int link, char x, char y, char i
     c->link.f.low = 9;
     if (pos_x >= x0 && pos_x <= x1 && ypos >= y0 && ypos <= y1)
         c->link.f.low |= 0x10;
-    c->offset = x + (y << 6);
+    c->offset = x + (y * 64);
 }
 
 /* Collects the objects around curP into oCollisions (at most 8, and at most 64 per
@@ -505,7 +510,7 @@ void far ObjectCheck(unsigned char flat, unsigned char useflag)
     for (i = x0; i <= x1; i++) {
         for (j = y0; j <= y1; j++) {
             n = 0;
-            off = (j << 6) + i;
+            off = (j * 64) + i;
             for (link = &tile[off].objects; link->f.index != 0 && n < 0x40;
                  link = &Obj_PtrTMem(link)->qn.link, n++) {
                 if (link->f.index == curP->index)

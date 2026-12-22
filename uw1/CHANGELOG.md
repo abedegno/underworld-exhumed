@@ -2,6 +2,10 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw1-vX.Y.Z`.
 
+## Unreleased
+
+- **Fixed** fast diagonal movement and wall rebounds now use the original DOS arithmetic. Crowded tiles can no longer overrun the eight-object collision list.
+
 ## 1.0.6 (22 December 2026)
 
 - **Fixed:** combat damage scaling now keeps the original game's 16-bit multiplication. At high damage and power values, the port could inflict damage where DOS reduces the hit to zero. Existing saves remain compatible.

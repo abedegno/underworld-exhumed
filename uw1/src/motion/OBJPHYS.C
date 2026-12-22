@@ -235,7 +235,7 @@ void far get_phys_data(struct Object far *obj, struct Phys *pp)
         pp->y = pp->y + (OBJ_HOMEY(obj) << 3);
         pp->heading = obj->heading << 8;
         pp->terrain = 1 << OBJ_TERRAIN(obj);
-        pp->vel[2] = (OBJ_PITCH(obj) - 0x10) << 6;
+        pp->vel[2] = (OBJ_PITCH(obj) - 0x10) * 64;
         pp->acc[2] = ((obj->b13 & 0x80) >> 7) * -4;
         pp->hp = obj->hp;
         if (OBJ_MAJOR(obj) != MAJOR_CREATURE) {
