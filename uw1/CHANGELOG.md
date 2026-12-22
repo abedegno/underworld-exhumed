@@ -2,6 +2,12 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw1-vX.Y.Z`.
 
+## 1.0.5 (22 December 2026)
+
+- **Fixed:** a conversation that runs out of script memory now stops with the game's low-memory error A004 instead of a host fault. Existing saves remain compatible.
+- **Fixed:** object sorting could write beyond its buffers when a tile's objects and objects held from neighbouring tiles exceeded the sorting capacity. Deferred object queues now also respect their capacity.
+- **Maintenance:** corrected internal spell callback signatures and added automated checks for callback compatibility, conversation heap handling and renderer buffer limits.
+
 ## 1.0.4 (22 December 2026)
 
 - **Fixed:** casting Reveal from runes or reading a Scroll of Reveal could crash the game as soon as the spell found an object to check. Existing saves work without changes.

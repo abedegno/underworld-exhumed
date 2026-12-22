@@ -2,6 +2,12 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw2-vX.Y.Z` (before the move to Underworld Exhumed, `vX.Y.Z`).
 
+## 1.2.7 (22 December 2026)
+
+- **Fixed:** a conversation that runs out of script memory now stops with the game's low-memory error A004 instead of a host fault. Existing saves remain compatible.
+- **Fixed:** object sorting could write beyond its buffers when a tile's objects and objects held from neighbouring tiles exceeded the sorting capacity. Deferred object queues now also respect their capacity.
+- **Maintenance:** corrected internal spell callback signatures and added automated checks for callback compatibility, conversation heap handling and renderer buffer limits.
+
 ## 1.2.6 (22 December 2026)
 
 - **Fixed:** casting Reveal or selecting a target for Study Monster could crash the game. The fix applies to scrolls and rune spells. You can keep using your existing saves.
