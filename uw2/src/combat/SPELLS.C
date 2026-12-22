@@ -727,7 +727,7 @@ struct AreaSpell {
 HOST_LAYOUT_END
 
 struct AreaSpell area_spells[8] = {
-    { (SpellFn)sp_true_sight, 100, 1, 2 },
+    { sp_true_sight, 100, 1, 2 },
     { sp_sheet_light, 6, 4, 2 },
     { sp_confusion, 12, 4, 2 },
     { sp_meteor, 10, 4, 2 },
@@ -738,7 +738,7 @@ struct AreaSpell area_spells[8] = {
 
 SpellFn area1_spells[8] = {
     sp_bleed, sp_fear, sp_ward_undead, (SpellFn)sp_charm, sp_poison, sp_hold, sp_smite,
-    (SpellFn)sp_study_monster
+    sp_study_monster
 };
 
 /* Area spells (class 6): area_spells[minor - 1] gives the per-square handler, how many

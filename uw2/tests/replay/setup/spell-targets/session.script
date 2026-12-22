@@ -1,0 +1,29 @@
+# Save a new Avatar with Reveal, Study Monster and a skull in slots 1 to 3.
+14000 key esc
+16500 key esc
+20000 key enter        # Create Character
+24000 key enter        # every default: sex, handedness, class, the skills, the portrait,
+26000 key enter        # the difficulty
+28000 key enter
+30000 key enter
+32000 key enter
+34000 key enter
+36000 key enter
+38000 key enter
+40000 key a            # the name
+40200 key v
+40400 key a
+40600 key t
+40800 key a
+41000 key r
+42000 key enter
+44000 key enter        # Yes
+52000 cheat give 0x134 1 40 spell 50
+53000 cheat give 0x134 1 40 spell 30
+54000 cheat give 0x013
+55000 down ctrl
+55100 key s
+55300 up ctrl
+57000 key enter
+58500 key s
+60000 key enter

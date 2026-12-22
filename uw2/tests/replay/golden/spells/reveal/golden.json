@@ -1,0 +1,62 @@
+{
+ "format": 1,
+ "session": "spells/reveal",
+ "recording": {
+  "path": "tests/replay/spells/reveal/session.rec",
+  "sha256": "724addb57f3272c673e5015802514ff7e194e88a5642b70857eea07dfad27582"
+ },
+ "cfg": {
+  "path": "tests/replay/spells/reveal/session.cfg",
+  "sha256": "19c1183b7d2efcfc9ee4d3033e09e987ce1dce6d042d39380e759a296b2fcbf8"
+ },
+ "stage": {
+  "session": "setup/spell-targets",
+  "files": {
+   "SAVE1/BGLOBALS.DAT": "bb5e4f6425b2f390ed97c36f455055772c3e43304a12bceb208546c96557466d",
+   "SAVE1/DESC": "043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89",
+   "SAVE1/LEV.ARK": "afc32d0db8139004348a266eb94375548a97fe4278889ca7d470e7b39590e0e4",
+   "SAVE1/PLAYER.DAT": "1f0856189871e8804730a7ebe642621e86be762afadb6668b01dc2c6b59ac9b0",
+   "SAVE1/SCD.ARK": "50c541603da236046298a24c15fbc0f276f37c7d624da8f8fc1487b1382a857a"
+  }
+ },
+ "replay_build": {
+  "exe_sha256": "d92736b6347358b066d8085d2e5b28f9e23fa0b81f69cf32f4092cd725ebb128"
+ },
+ "dos": {
+  "backend": "dosbox-x",
+  "runs": 2,
+  "identical": true
+ },
+ "digest": "BLAKE2b-64 of each section as DOS and the port are compared (tools/golden.py, canon)",
+ "saves": {
+  "SAVE1/BGLOBALS.DAT": "bb5e4f6425b2f390ed97c36f455055772c3e43304a12bceb208546c96557466d",
+  "SAVE1/DESC": "043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89",
+  "SAVE1/LEV.ARK": "afc32d0db8139004348a266eb94375548a97fe4278889ca7d470e7b39590e0e4",
+  "SAVE1/PLAYER.DAT": "1f0856189871e8804730a7ebe642621e86be762afadb6668b01dc2c6b59ac9b0",
+  "SAVE1/SCD.ARK": "50c541603da236046298a24c15fbc0f276f37c7d624da8f8fc1487b1382a857a"
+ },
+ "checkpoints": [
+  {"i":0,"ck":[1,1,3,0],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"43915fab795170cc","GFX":"c33d7847ddc110e9","PAL":"e1a92daa5cabe98e","CRTC":"b7a81f2b97e7f8a3","VGA":"755b83d5001a68b7"},"png":"ck0000.png"},
+  {"i":1,"ck":[3,32768,5,0],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"ed3b3d1c9a86039a","GFX":"c33d7847ddc110e9","PAL":"e1a92daa5cabe98e","CRTC":"b7a81f2b97e7f8a3","VGA":"755b83d5001a68b7"},"png":"ck0001.png"},
+  {"i":2,"ck":[2,0,333454,1024],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"9c03333a47928a11"}},
+  {"i":3,"ck":[2,0,612660,2048],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"172beff7466f107d"}},
+  {"i":4,"ck":[1,2,782803,2902],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"72ef02d76ce6170b","GFX":"9f2ce3ed54653ea0","PAL":"2e404218780e5666","CRTC":"b7a81f2b97e7f8a3","VGA":"77b9e384894a2bf0"},"png":"ck0004.png"},
+  {"i":5,"ck":[2,0,792920,3072],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"65c1038b02df42ea"}},
+  {"i":6,"ck":[3,283,9289134,3137],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"a384a3c219dfcf6d","GFX":"6c59a7d25b05bb50","PAL":"9ef9025a8aefd07d","CRTC":"b7a81f2b97e7f8a3","VGA":"6becbee7bb5fcf74"},"png":"ck0006.png"},
+  {"i":7,"ck":[3,283,22246915,3583],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"c16846f709b50a9a","GFX":"6c59a7d25b05bb50","PAL":"9ef9025a8aefd07d","CRTC":"b7a81f2b97e7f8a3","VGA":"6becbee7bb5fcf74"},"png":"ck0007.png"},
+  {"i":8,"ck":[2,0,22246916,4237],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"8f392a00429429d6"}},
+  {"i":9,"ck":[3,7181,38405816,4237],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"40103abe7239d38f","GFX":"6c59a7d25b05bb50","PAL":"9ef9025a8aefd07d","CRTC":"b7a81f2b97e7f8a3","VGA":"6becbee7bb5fcf74"},"png":"ck0009.png"},
+  {"i":10,"ck":[2,0,38405817,5130],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"28312b7cbeb0a11e"}},
+  {"i":11,"ck":[3,7181,58057473,5130],"secs":{"PLYR":"ce101300ca28c672","RAND":"2d6315a6600cd743","CNTS":"204d968965851715","GFX":"0a384e0a8840a5fd","PAL":"9ef9025a8aefd07d","CRTC":"b7a81f2b97e7f8a3","VGA":"ef757682a43a4e6a"},"png":"ck0011.png"},
+  {"i":12,"ck":[1,3,58057475,5886],"secs":{"PLYR":"2e493e808cd968fc","RAND":"2d6315a6600cd743","LEVL":"98293ddedd9f0ec7","CNTS":"32a41fc9ebada777","GFX":"5036e3b8c83da420","PAL":"9ef9025a8aefd07d","CRTC":"b7a81f2b97e7f8a3","VGA":"51143777a00b5968"},"png":"ck0012.png"},
+  {"i":13,"ck":[1,4,58087569,6041],"secs":{"PLYR":"2e493e808cd968fc","RAND":"2d6315a6600cd743","LEVL":"98293ddedd9f0ec7","CNTS":"da7749f03752fb35","GFX":"b24f586b87a8ea46","PAL":"2e404218780e5666","CRTC":"5820c1822f777b43","VGA":"356d7d4b576e62f7"},"png":"ck0013.png"},
+  {"i":14,"ck":[2,0,58107117,6144],"secs":{"PLYR":"2e493e808cd968fc","RAND":"2d6315a6600cd743","LEVL":"98293ddedd9f0ec7","CNTS":"dcebd996eb660f03"}},
+  {"i":15,"ck":[1,5,58115232,6205],"secs":{"PLYR":"2e493e808cd968fc","RAND":"2d6315a6600cd743","LEVL":"98293ddedd9f0ec7","CNTS":"c556fcf4721202e2","GFX":"fe9828defc58c8a3","PAL":"e1a92daa5cabe98e","CRTC":"5820c1822f777b43","VGA":"d5469155bb51e931"},"png":"ck0015.png"},
+  {"i":16,"ck":[2,0,58376868,7168],"secs":{"PLYR":"1435bd80ef578712","RAND":"6360e31a22d63c8a","LEVL":"ae4aa467cfe22c12","CNTS":"9120a1dfbc413527"}},
+  {"i":17,"ck":[3,32769,58599900,7758],"secs":{"PLYR":"0f4c60b6371cb3a2","RAND":"ab77df4c1041d97d","LEVL":"4dac6670825d0852","CNTS":"2ae2949bedac44f1","GFX":"4bc6ddc0f4375e32","PAL":"30a1f05c27a86ba5","CRTC":"5820c1822f777b43","VGA":"404457dd7b2063c8"},"png":"ck0017.png"},
+  {"i":18,"ck":[3,32768,58615667,7815],"secs":{"PLYR":"a688283d151b19a9","RAND":"f79898600b12e914","LEVL":"518ad9a33a50dc26","CNTS":"595b2c0af5c52d73","GFX":"1c1273a2a431ecaf","PAL":"129a9b9b0dbbc869","CRTC":"5820c1822f777b43","VGA":"404457dd7b2063c8"},"png":"ck0018.png"},
+  {"i":19,"ck":[2,0,58736808,8192],"secs":{"PLYR":"fcc7566d829d998f","RAND":"c4483777ec7a3920","LEVL":"142d508db85c361d","CNTS":"8dcfa735bc627405"}},
+  {"i":20,"ck":[2,0,59119958,9216],"secs":{"PLYR":"8950d1f553c6e2d0","RAND":"86209c39e30b34a4","LEVL":"1935f4bad3d31a94","CNTS":"f7e652ecf5291674"}},
+  {"i":21,"ck":[4,0,59394586,9982],"secs":{"PLYR":"0e7f652b4d6656cf","RAND":"080861254dd38a59","LEVL":"02a9c2ed902db5cf","CNTS":"07b262ae374a05ff","GFX":"1ae6372b9564b34b","PAL":"e1a92daa5cabe98e","CRTC":"5820c1822f777b43","VGA":"fe222a9e0b6f1955"},"png":"ck0021.png"}
+ ]
+}

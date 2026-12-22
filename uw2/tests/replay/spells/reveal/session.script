@@ -1,0 +1,9 @@
+# Load slot 1 from setup/spell-targets and read the Reveal scroll.
+14000 key esc
+16500 key esc
+20000 key enter
+23000 key enter
+30000 move 245 93
+30300 mdown 245 93 left
+30500 mup 245 93 left
+34000 move 160 100
