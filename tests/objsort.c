@@ -60,5 +60,23 @@ int main(void) {
    assert(seen[100] == 1 && seen[60] == 0);
    for (i = 1; i < 60; i++) assert(seen[i] == 1);
  }
+ /* Nine words hold a count and eight deferred objects. */
+ count = 0;
+ memset(refugees, 0, sizeof(refugees));
+ memset(holdtmp, 0, sizeof(holdtmp));
+ dirval = 1;
+ ComObjData[0].animated = 1;
+ ComObjData[0].radius = 1;
+ { int i; for (i = 1; i < 10; i++) mobiles[i].qn.f.next = i + 1; }
+ mobiles[10].qn.f.next = 0;
+ do_objsort(&link);
+ assert(holdtmp[0] == 8 && count == 2);
+ clear_objsort();
+ clear_objsort();
+ assert(count == 10);
+ { int i, seen[256] = {0};
+   for (i = 0; i < count; i++) seen[drawn[i] - mobiles]++;
+   for (i = 1; i <= 10; i++) assert(seen[i] == 1);
+ }
  return 0;
 }

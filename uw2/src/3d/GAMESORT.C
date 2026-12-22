@@ -289,7 +289,13 @@ void far do_objsort(union Link far *link)
                 else if (word & 0x4000) dest = refugees[loopx];
                 else if (word & 0x2000) dest = refugees[loopx] + 9;
                 else dest = refugees[loopx - 1];
+#ifdef __TURBOC__
                 if (dest[0] >= 9) candidate = 0;
+#else
+                /* The nine words include the count. A ninth object overwrites
+                   the next queue or the memory beyond holdtmp. */
+                if (dest[0] >= 8) candidate = 0;
+#endif
                 else {
                     dest[0]++;
                     dest[dest[0]] = word;

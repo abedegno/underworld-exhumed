@@ -152,3 +152,13 @@ Run `python3 tools/objsortcheck.py` from the repository root. CI runs it on Linu
 with Clang 18 and AddressSanitizer. The compiler uses -fno-common so tentative
 array definitions receive sanitizer red zones. The ordinary native and web replay
 suites check that existing scenes remain equivalent to DOS.
+
+A second sanitizer test found an overflow in the deferred queues. Each nine-word
+queue contains its count plus eight object entries, but DOS allows a ninth object.
+On the host the ninth holdtmp entry overruns that global array. A ninth refugees
+entry instead overwrites the next row's count. The native capacity is now eight
+objects. Overflow candidates follow the existing queue-full path and are drawn
+in the current tile. The test queues ten animated objects, verifies that eight
+are deferred and two drawn immediately, and checks that all ten are drawn once
+after the deferred queue is flushed. The DOS comparison path keeps its original
+constant nine so the byte-identical binary gate remains applicable.
