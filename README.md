@@ -82,7 +82,7 @@ Each game folder (`uw1/`, `uw2/`) is self-contained: its sources, maps, tests an
 | Code matched | every code segment: 89 C files and 50 assembly modules | every code segment: 99 C files and the assembly |
 | Exact link | identical to `UW.EXE` | identical to `UW2.EXE` |
 | Port | eighteen recorded sessions identical to DOS on macOS, Linux and Windows, and the web build's under Node.js | fifteen recorded sessions identical to DOS on macOS, Linux and Windows, and the web build's under Node.js |
-| Releases | [1.0.4](https://github.com/abedegno/underworld-exhumed/releases/tag/uw1-v1.0.4), published | [1.2.6](https://github.com/abedegno/underworld-exhumed/releases/tag/uw2-v1.2.6), published |
+| Releases | [1.0.5](https://github.com/abedegno/underworld-exhumed/releases/tag/uw1-v1.0.5), published | [1.2.7](https://github.com/abedegno/underworld-exhumed/releases/tag/uw2-v1.2.7), published |
 | In a browser | [the web page](https://abedegno.github.io/underworld-exhumed-web/) | [the web page](https://abedegno.github.io/underworld-exhumed-web/) |
 
 ## Licence and legal notice
