@@ -28,3 +28,5 @@ jobs:
         run: CLANG=clang-18 python3 tools/convheapcheck.py
       - name: Check renderer sorting and buffer capacity
         run: CLANG=clang-18 python3 tools/objsortcheck.py
+      - name: Check UW2 conversation buffer growth against DOS
+        run: CLANG=clang-18 python3 tools/convgrowthcheck.py

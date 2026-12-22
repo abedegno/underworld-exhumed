@@ -120,7 +120,7 @@ checks that plain text still returns directly with a full heap, and expects erro
 interpreter dependencies are test adapters that fail if the converter uses them
 instead of stopping at the failed allocation. This checks the failure boundary,
 while the complete instrumented replay establishes the actual game error message.
-UW2 buffer relocation and malformed scripts remain separate investigation topics.
+The growth comparison below covers relocation. Malformed scripts remain a separate investigation topic.
 
 
 ## Renderer object sorting follow-up
@@ -162,3 +162,38 @@ in the current tile. The test queues ten animated objects, verifies that eight
 are deferred and two drawn immediately, and checks that all ten are drawn once
 after the deferred queue is flushed. The DOS comparison path keeps its original
 constant nine so the byte-identical binary gate remains applicable.
+
+## UW2 conversation buffer growth
+
+The growth tests force one relocation, two successive growths and a nested string
+substitution. Each input has short literal text before and after the variable.
+The first also has a trailing integer substitution. Expected text is constructed
+from literal fixture data independently of the converter.
+
+| Case | Output length | Result offset within the heap | Free bytes |
+| --- | --- | --- | --- |
+| One growth | 325 | 172 | 64159 |
+| Two growths | 964 | 524 | 63519 |
+| Nested substitution | 327 | 672 | 64159 |
+
+The native probe includes the production BABL.C and runs under AddressSanitizer.
+The standalone DOS probe extracts the unchanged allocator, converter and variable
+lookup routines from that same file and compiles them with Turbo C++ 1.01. The
+fixtures supply string lookup, character-copy operations and the normal far-copy
+operation without game assets. They do not run the complete dialogue interpreter.
+
+Two fresh DOS executions agreed with the native probe on every output byte,
+result offset, allocation tag, free-list block and free-byte count. There was no
+sanitizer finding. Removing the destination update in add_to made the test fail.
+Removing the caller's end-pointer refresh also made it fail. These mutation checks
+confirm that the test exercises both pointer updates after relocation.
+
+No production fix was needed for these cases. The committed synthetic DOS
+transcript is tests/convgrowth.txt. Run `python3 tools/convgrowthcheck.py` from the
+repository root to compare the native probe with it. Add `--dos` to compile and
+compare two new DOS executions as well, which needs the local Borland toolchain
+and DOS runner. Use `--record-dos` to update the reference after reviewing an
+intentional change. It writes only after both DOS runs agree with the native
+result and the fixture's text assertions pass. CI runs the native comparison.
+These bounded cases do not cover near-64K strings, arbitrary recursion or malformed
+conversation scripts.
