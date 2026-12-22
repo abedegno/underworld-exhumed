@@ -2,6 +2,10 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw2-vX.Y.Z` (before the move to Underworld Exhumed, `vX.Y.Z`).
 
+## 1.2.6 (22 December 2026)
+
+- **Fixed:** casting Reveal or selecting a target for Study Monster could crash the game. The fix applies to scrolls and rune spells. You can keep using your existing saves.
+
 ## 1.2.5 (10 December 2026)
 
 - **Fixed:** walking through the portcullis on Bishop’s floor of the Prison Tower could stop the web port.

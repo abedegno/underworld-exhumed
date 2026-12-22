@@ -98,7 +98,8 @@ extern struct Spell far spells[69];
 /* SPELLS2.C: spells */
 void far sp_enchant(struct Object far *obj, unsigned char inv, int x, int y);
 char far mendable(struct Object far *obj);
-char far sp_true_sight(struct Object far *caster, struct Object far *target);
+char far sp_true_sight(int x, int y, struct Object far *target, struct Tile far *tile,
+                       unsigned char src);
 char far tremor_area(int x, int y, struct Object far *target, struct Tile far *tile,
                      unsigned char src);
 void far creat_spell(struct Object far *caster, char which);
@@ -107,7 +108,8 @@ void far xt_spells(struct Object far *caster, char stab, char sub);
 char far check_Guardian_magic_marker(int x, int y, struct Object far *obj, struct Tile far *tile,
                                      unsigned char src);
 void far thump_your_magic_twanger_froggie(void);
-char far sp_study_monster(struct Object far *caster, struct Object far *target);
+char far sp_study_monster(int x, int y, struct Object far *target, struct Tile far *tile,
+                          unsigned char src);
 
 /* RUNES.C: the rune bag and casting from runes */
 extern uint32 lstime;

@@ -146,8 +146,9 @@ Each session in `tests/replay` (every `NAME.rec`, with `NAME.cfg` for a sound ca
 - A golden whose recording or `.cfg` has changed is stale, and `verify` fails on it until it is made again. One made by another replay DOS build (`build/replay/UW2.EXE` has another SHA-256) is flagged in the output, since that build's dumps could differ; `make test-full` makes every golden again and says if any differs from the committed one.
 - `load` replays the saved game the `items` session makes, so it waits for `items`: `golden` stages items' first DOS run's `SAVE1`, `verify` the port's, once its digests are shown to be the golden's.
 - `weightwrap` replays the saved game the setup session `setup/weightless` writes (`tests/replay/setup/weightless/`: `session.script`, `session.rec`, `session.cfg`). That session uses a test's cheats ([docs/BUILDING.md](../../docs/BUILDING.md#cheats-for-tests)), so its recording is format 6, which DOS cannot replay: `golden` and `verify` both make its saved game by replaying it in the port (`STAGE_FROM`, `port_only`), and the golden keeps that saved game's digests, so DOS judges `weightwrap` from the saved game the port made. `weightwrap` itself was recorded by the port from `tests/replay/weightwrap.script`, with no cheats (format 4), since js-dos's steps cannot drag the mouse; Exhume's `tools/enhcheck.py --config ../exhume/examples/uw2/exhume.toml setup record weightless` records the setup session again from its script, and `setup check` checks two replays write the same saved game.
+- `spells/reveal` and `spells/study` load the same slot from `setup/spell-targets`. Each session reads one scroll. Study Monster targets the skull in the third pack slot. Only the setup uses cheats. To verify both casts against DOS, run `python3 tools/replay.py verify spells/reveal spells/study` from `uw2/`.
 
-The goldens of the thirteen sessions take 9.4 MB, almost all of it the 455 PNGs; the goldens of the first eight come out the same from DOSBox-X and from js-dos (below).
+The first eight sessions produce identical goldens in DOSBox-X and js-dos (below).
 
 ### Fast replays
 

@@ -118,7 +118,8 @@ char far study_monster_spells(struct Object far *obj, struct Creature *crit, cha
    creature is <name>.', its current vitality (hit points), whether it uses poisonous attacks,
    the spells it can use and the damage types it resists (race 0x17 also lists one more,
    string 0xD25). */
-char far sp_study_monster(struct Object far *caster, struct Object far *target)
+char far sp_study_monster(int x, int y, struct Object far *target, struct Tile far *tile,
+                          unsigned char src)
 {
     int whoami;
     unsigned char isnpc;
@@ -436,7 +437,8 @@ char far mendable(struct Object far *obj)
 /* Reveal, one object: a container or object with a hidden trap trigger (MAJOR_TRAP minor 2
    class 3) has it set off with the player's Search skill raised to 45 for the call, so
    the hidden thing shows itself (inferred from UseTrigger's how 5). */
-char far sp_true_sight(struct Object far *caster, struct Object far *target)
+char far sp_true_sight(int x, int y, struct Object far *target, struct Tile far *tile,
+                       unsigned char src)
 {
     union Link far *head;
     struct Object far *trig;

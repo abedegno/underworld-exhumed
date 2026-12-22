@@ -1,0 +1,12 @@
+# Load slot 1, read Study Monster and target the skull in the third pack slot.
+14000 key esc
+16500 key esc
+20000 key enter
+23000 key enter
+30000 move 265 93
+30300 mdown 265 93 left
+30500 mup 265 93 left
+32500 move 285 93
+32800 mdown 285 93 left
+33100 mup 285 93 left
+36000 move 160 100
