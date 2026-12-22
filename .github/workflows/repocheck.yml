@@ -32,3 +32,5 @@ jobs:
         run: CLANG=clang-18 python3 tools/convgrowthcheck.py
       - name: Check combat, movement and inventory arithmetic against DOS
         run: CLANG=clang-18 python3 tools/intwidthcheck.py
+      - name: Check signed creature turning against DOS
+        run: CLANG=clang-18 python3 tools/aiturncheck.py

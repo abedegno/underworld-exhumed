@@ -1,0 +1,30 @@
+# Create the default Avatar beside a castle resident for the controlled combat fixture.
+14000 key esc
+16500 key esc
+20000 key enter        # Create Character
+24000 key enter        # every default: sex, handedness, class, the skills, the portrait,
+26000 key enter        # the difficulty
+28000 key enter
+30000 key enter
+32000 key enter
+34000 key enter
+36000 key enter
+38000 key enter
+40000 key a            # the name
+40200 key v
+40400 key a
+40600 key t
+40800 key a
+41000 key r
+42000 key enter
+44000 key enter        # Yes
+48000 cheat set attack 30
+48100 cheat set barehand 30
+48200 cheat set str 30
+49000 cheat goto 1 29 50
+52000 down ctrl
+52100 key s
+52300 up ctrl
+54000 key enter
+55500 key c
+57000 key enter
