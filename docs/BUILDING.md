@@ -100,6 +100,17 @@ Cheats are a test's alone. A script with a `cheat` line is refused unless the en
 
 A session that uses cheats is a setup session, `tests/replay/setup/NAME/` (`session.script`, `session.rec`, `session.cfg`), made by the port from its script with Exhume's `tools/enhcheck.py setup record NAME` and checked by `enhcheck.py setup check` (its cheats ran, and two replays write the same saved game). Another session names it in `stage_from` (`[replay] stage_from`, or an enhanced session's `stage_from` file) as `setup/NAME`: the saved game it writes is then made by the port's replay of it, in `replay.py golden` and `verify` alike, and the golden keeps that saved game's digests. So a session recorded in DOS can start from it, and DOS still judges what that session does. UW1's `tooheavy` is one ([BUILDING.md](../uw1/docs/BUILDING.md#the-sessions)).
 
+## Pathfinding and line of sight
+
+Run `python3 tools/pathcheck.py` to check both games against recorded Turbo C
+results, or add `--dos` to repeat the DOS runs with the UW2 toolchain.
+The probe uses the games' movement, flood search and sight routines on synthetic
+tiles without objects. It compares each route step, including detours around
+walls, and tests visibility at eight positions within a tile. It covers the
+ten-step sight limit and the different flood limits (UW1 32, UW2 40).
+The native probe also checks that a full 63-square direct path rejects another
+step and that a new route can start immediately afterward.
+
 ## Controlled combat integration check
 
 After `make -C uw1 check` or `make -C uw2 check`, run
