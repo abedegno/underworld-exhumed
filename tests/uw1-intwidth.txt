@@ -1,0 +1,267 @@
+combat 0 0 0 applied=0 effects=0 volume=0
+combat 0 0 5 applied=0 effects=0 volume=0
+combat 0 0 20 applied=0 effects=0 volume=0
+combat 0 50 0 applied=0 effects=0 volume=0
+combat 0 50 5 applied=0 effects=0 volume=0
+combat 0 50 20 applied=0 effects=0 volume=0
+combat 0 100 0 applied=1 effects=1 volume=4
+combat 0 100 5 applied=0 effects=0 volume=4
+combat 0 100 20 applied=0 effects=0 volume=4
+combat 0 128 0 applied=2 effects=1 volume=8
+combat 0 128 5 applied=0 effects=0 volume=8
+combat 0 128 20 applied=0 effects=0 volume=8
+combat 0 205 0 applied=3 effects=1 volume=12
+combat 0 205 5 applied=0 effects=0 volume=12
+combat 0 205 20 applied=0 effects=0 volume=12
+combat 0 230 0 applied=3 effects=1 volume=12
+combat 0 230 5 applied=0 effects=0 volume=12
+combat 0 230 20 applied=0 effects=0 volume=12
+combat 0 255 0 applied=3 effects=1 volume=12
+combat 0 255 5 applied=0 effects=0 volume=12
+combat 0 255 20 applied=0 effects=0 volume=12
+combat 2 0 0 applied=0 effects=0 volume=0
+combat 2 0 5 applied=0 effects=0 volume=0
+combat 2 0 20 applied=0 effects=0 volume=0
+combat 2 50 0 applied=0 effects=0 volume=0
+combat 2 50 5 applied=0 effects=0 volume=0
+combat 2 50 20 applied=0 effects=0 volume=0
+combat 2 100 0 applied=1 effects=1 volume=4
+combat 2 100 5 applied=0 effects=0 volume=4
+combat 2 100 20 applied=0 effects=0 volume=4
+combat 2 128 0 applied=2 effects=1 volume=8
+combat 2 128 5 applied=0 effects=0 volume=8
+combat 2 128 20 applied=0 effects=0 volume=8
+combat 2 205 0 applied=3 effects=1 volume=12
+combat 2 205 5 applied=0 effects=0 volume=12
+combat 2 205 20 applied=0 effects=0 volume=12
+combat 2 230 0 applied=3 effects=1 volume=12
+combat 2 230 5 applied=0 effects=0 volume=12
+combat 2 230 20 applied=0 effects=0 volume=12
+combat 2 255 0 applied=3 effects=1 volume=12
+combat 2 255 5 applied=0 effects=0 volume=12
+combat 2 255 20 applied=0 effects=0 volume=12
+combat 12 0 0 applied=0 effects=0 volume=0
+combat 12 0 5 applied=0 effects=0 volume=0
+combat 12 0 20 applied=0 effects=0 volume=0
+combat 12 50 0 applied=4 effects=1 volume=16
+combat 12 50 5 applied=0 effects=0 volume=16
+combat 12 50 20 applied=0 effects=0 volume=16
+combat 12 100 0 applied=9 effects=1 volume=36
+combat 12 100 5 applied=4 effects=1 volume=36
+combat 12 100 20 applied=0 effects=0 volume=36
+combat 12 128 0 applied=12 effects=1 volume=48
+combat 12 128 5 applied=7 effects=1 volume=48
+combat 12 128 20 applied=0 effects=0 volume=48
+combat 12 205 0 applied=19 effects=1 volume=76
+combat 12 205 5 applied=14 effects=1 volume=76
+combat 12 205 20 applied=0 effects=0 volume=76
+combat 12 230 0 applied=21 effects=1 volume=84
+combat 12 230 5 applied=16 effects=1 volume=84
+combat 12 230 20 applied=1 effects=1 volume=84
+combat 12 255 0 applied=23 effects=1 volume=92
+combat 12 255 5 applied=18 effects=1 volume=92
+combat 12 255 20 applied=3 effects=1 volume=92
+combat 80 0 0 applied=0 effects=0 volume=0
+combat 80 0 5 applied=0 effects=0 volume=0
+combat 80 0 20 applied=0 effects=0 volume=0
+combat 80 50 0 applied=31 effects=1 volume=124
+combat 80 50 5 applied=26 effects=1 volume=124
+combat 80 50 20 applied=11 effects=1 volume=124
+combat 80 100 0 applied=62 effects=1 volume=-8
+combat 80 100 5 applied=57 effects=1 volume=-8
+combat 80 100 20 applied=42 effects=1 volume=-8
+combat 80 128 0 applied=80 effects=1 volume=64
+combat 80 128 5 applied=75 effects=1 volume=64
+combat 80 128 20 applied=60 effects=1 volume=64
+combat 80 205 0 applied=128 effects=1 volume=0
+combat 80 205 5 applied=123 effects=1 volume=0
+combat 80 205 20 applied=108 effects=1 volume=0
+combat 80 230 0 applied=143 effects=1 volume=60
+combat 80 230 5 applied=138 effects=1 volume=60
+combat 80 230 20 applied=123 effects=1 volume=60
+combat 80 255 0 applied=159 effects=1 volume=124
+combat 80 255 5 applied=154 effects=1 volume=124
+combat 80 255 20 applied=139 effects=1 volume=124
+combat 128 0 0 applied=0 effects=0 volume=0
+combat 128 0 5 applied=0 effects=0 volume=0
+combat 128 0 20 applied=0 effects=0 volume=0
+combat 128 50 0 applied=50 effects=1 volume=-56
+combat 128 50 5 applied=45 effects=1 volume=-56
+combat 128 50 20 applied=30 effects=1 volume=-56
+combat 128 100 0 applied=100 effects=1 volume=-112
+combat 128 100 5 applied=95 effects=1 volume=-112
+combat 128 100 20 applied=80 effects=1 volume=-112
+combat 128 128 0 applied=128 effects=1 volume=0
+combat 128 128 5 applied=123 effects=1 volume=0
+combat 128 128 20 applied=108 effects=1 volume=0
+combat 128 205 0 applied=205 effects=1 volume=52
+combat 128 205 5 applied=200 effects=1 volume=52
+combat 128 205 20 applied=185 effects=1 volume=52
+combat 128 230 0 applied=230 effects=1 volume=-104
+combat 128 230 5 applied=225 effects=1 volume=-104
+combat 128 230 20 applied=210 effects=1 volume=-104
+combat 128 255 0 applied=255 effects=1 volume=-4
+combat 128 255 5 applied=250 effects=1 volume=-4
+combat 128 255 20 applied=235 effects=1 volume=-4
+combat 129 0 0 applied=0 effects=0 volume=0
+combat 129 0 5 applied=0 effects=0 volume=0
+combat 129 0 20 applied=0 effects=0 volume=0
+combat 129 50 0 applied=50 effects=1 volume=-56
+combat 129 50 5 applied=45 effects=1 volume=-56
+combat 129 50 20 applied=30 effects=1 volume=-56
+combat 129 100 0 applied=100 effects=1 volume=-112
+combat 129 100 5 applied=95 effects=1 volume=-112
+combat 129 100 20 applied=80 effects=1 volume=-112
+combat 129 128 0 applied=129 effects=1 volume=4
+combat 129 128 5 applied=124 effects=1 volume=4
+combat 129 128 20 applied=109 effects=1 volume=4
+combat 129 205 0 applied=206 effects=1 volume=56
+combat 129 205 5 applied=201 effects=1 volume=56
+combat 129 205 20 applied=186 effects=1 volume=56
+combat 129 230 0 applied=231 effects=1 volume=-100
+combat 129 230 5 applied=226 effects=1 volume=-100
+combat 129 230 20 applied=211 effects=1 volume=-100
+combat 129 255 0 applied=0 effects=0 volume=0
+combat 129 255 5 applied=0 effects=0 volume=0
+combat 129 255 20 applied=0 effects=0 volume=0
+combat 160 0 0 applied=0 effects=0 volume=0
+combat 160 0 5 applied=0 effects=0 volume=0
+combat 160 0 20 applied=0 effects=0 volume=0
+combat 160 50 0 applied=62 effects=1 volume=-8
+combat 160 50 5 applied=57 effects=1 volume=-8
+combat 160 50 20 applied=42 effects=1 volume=-8
+combat 160 100 0 applied=125 effects=1 volume=-12
+combat 160 100 5 applied=120 effects=1 volume=-12
+combat 160 100 20 applied=105 effects=1 volume=-12
+combat 160 128 0 applied=160 effects=1 volume=-128
+combat 160 128 5 applied=155 effects=1 volume=-128
+combat 160 128 20 applied=140 effects=1 volume=-128
+combat 160 205 0 applied=0 effects=0 volume=0
+combat 160 205 5 applied=0 effects=0 volume=0
+combat 160 205 20 applied=0 effects=0 volume=0
+combat 160 230 0 applied=0 effects=0 volume=124
+combat 160 230 5 applied=0 effects=0 volume=124
+combat 160 230 20 applied=0 effects=0 volume=124
+combat 160 255 0 applied=0 effects=0 volume=-8
+combat 160 255 5 applied=0 effects=0 volume=-8
+combat 160 255 20 applied=0 effects=0 volume=-8
+combat 255 0 0 applied=0 effects=0 volume=0
+combat 255 0 5 applied=0 effects=0 volume=0
+combat 255 0 20 applied=0 effects=0 volume=0
+combat 255 50 0 applied=99 effects=1 volume=-116
+combat 255 50 5 applied=94 effects=1 volume=-116
+combat 255 50 20 applied=79 effects=1 volume=-116
+combat 255 100 0 applied=199 effects=1 volume=28
+combat 255 100 5 applied=194 effects=1 volume=28
+combat 255 100 20 applied=179 effects=1 volume=28
+combat 255 128 0 applied=255 effects=1 volume=-4
+combat 255 128 5 applied=250 effects=1 volume=-4
+combat 255 128 20 applied=235 effects=1 volume=-4
+combat 255 205 0 applied=0 effects=0 volume=96
+combat 255 205 5 applied=0 effects=0 volume=96
+combat 255 205 20 applied=0 effects=0 volume=96
+combat 255 230 0 applied=0 effects=0 volume=40
+combat 255 230 5 applied=0 effects=0 volume=40
+combat 255 230 20 applied=0 effects=0 volume=40
+combat 255 255 0 applied=0 effects=0 volume=-16
+combat 255 255 5 applied=0 effects=0 volume=-16
+combat 255 255 20 applied=0 effects=0 volume=-16
+movement -1 0 speed=500,250,125 turn=50 accel=96
+movement -1 345 speed=500,250,125 turn=50 accel=96
+movement -1 346 speed=500,250,125 turn=50 accel=72
+movement -1 682 speed=500,250,125 turn=50 accel=49
+movement -1 683 speed=500,250,125 turn=50 accel=96
+movement -1 690 speed=500,250,125 turn=50 accel=96
+movement -1 32767 speed=500,250,125 turn=50 accel=49
+movement -1 32768 speed=500,250,125 turn=50 accel=96
+movement -1 65535 speed=500,250,125 turn=50 accel=49
+movement 0 0 speed=1000,500,250 turn=100 accel=96
+movement 0 345 speed=1000,500,250 turn=100 accel=96
+movement 0 346 speed=1000,500,250 turn=100 accel=72
+movement 0 682 speed=1000,500,250 turn=100 accel=49
+movement 0 683 speed=1000,500,250 turn=100 accel=96
+movement 0 690 speed=1000,500,250 turn=100 accel=96
+movement 0 32767 speed=1000,500,250 turn=100 accel=49
+movement 0 32768 speed=1000,500,250 turn=100 accel=96
+movement 0 65535 speed=1000,500,250 turn=100 accel=49
+movement 1 0 speed=300,150,75 turn=30 accel=96
+movement 1 345 speed=300,150,75 turn=30 accel=96
+movement 1 346 speed=300,150,75 turn=30 accel=72
+movement 1 682 speed=300,150,75 turn=30 accel=49
+movement 1 683 speed=300,150,75 turn=30 accel=96
+movement 1 690 speed=300,150,75 turn=30 accel=96
+movement 1 32767 speed=300,150,75 turn=30 accel=49
+movement 1 32768 speed=300,150,75 turn=30 accel=96
+movement 1 65535 speed=300,150,75 turn=30 accel=49
+movement 2 0 speed=500,250,125 turn=50 accel=96
+movement 2 345 speed=500,250,125 turn=50 accel=96
+movement 2 346 speed=500,250,125 turn=50 accel=72
+movement 2 682 speed=500,250,125 turn=50 accel=49
+movement 2 683 speed=500,250,125 turn=50 accel=96
+movement 2 690 speed=500,250,125 turn=50 accel=96
+movement 2 32767 speed=500,250,125 turn=50 accel=49
+movement 2 32768 speed=500,250,125 turn=50 accel=96
+movement 2 65535 speed=500,250,125 turn=50 accel=49
+movement 3 0 speed=1000,500,250 turn=100 accel=96
+movement 3 345 speed=1000,500,250 turn=100 accel=96
+movement 3 346 speed=1000,500,250 turn=100 accel=72
+movement 3 682 speed=1000,500,250 turn=100 accel=49
+movement 3 683 speed=1000,500,250 turn=100 accel=96
+movement 3 690 speed=1000,500,250 turn=100 accel=96
+movement 3 32767 speed=1000,500,250 turn=100 accel=49
+movement 3 32768 speed=1000,500,250 turn=100 accel=96
+movement 3 65535 speed=1000,500,250 turn=100 accel=49
+movement 4 0 speed=100,50,25 turn=100 accel=96
+movement 4 345 speed=100,50,25 turn=100 accel=96
+movement 4 346 speed=100,50,25 turn=100 accel=72
+movement 4 682 speed=100,50,25 turn=100 accel=49
+movement 4 683 speed=100,50,25 turn=100 accel=96
+movement 4 690 speed=100,50,25 turn=100 accel=96
+movement 4 32767 speed=100,50,25 turn=100 accel=49
+movement 4 32768 speed=100,50,25 turn=100 accel=96
+movement 4 65535 speed=100,50,25 turn=100 accel=49
+movement 5 0 speed=700,350,175 turn=100 accel=96
+movement 5 345 speed=700,350,175 turn=100 accel=96
+movement 5 346 speed=700,350,175 turn=100 accel=72
+movement 5 682 speed=700,350,175 turn=100 accel=49
+movement 5 683 speed=700,350,175 turn=100 accel=96
+movement 5 690 speed=700,350,175 turn=100 accel=96
+movement 5 32767 speed=700,350,175 turn=100 accel=49
+movement 5 32768 speed=700,350,175 turn=100 accel=96
+movement 5 65535 speed=700,350,175 turn=100 accel=49
+movement 6 0 speed=200,100,50 turn=100 accel=96
+movement 6 345 speed=200,100,50 turn=100 accel=96
+movement 6 346 speed=200,100,50 turn=100 accel=72
+movement 6 682 speed=200,100,50 turn=100 accel=49
+movement 6 683 speed=200,100,50 turn=100 accel=96
+movement 6 690 speed=200,100,50 turn=100 accel=96
+movement 6 32767 speed=200,100,50 turn=100 accel=49
+movement 6 32768 speed=200,100,50 turn=100 accel=96
+movement 6 65535 speed=200,100,50 turn=100 accel=49
+inventory 1 1 0 mass=1 carry=1
+inventory 1 1 690 mass=1 carry=0
+inventory 1 1 65530 mass=1 carry=0
+inventory 1 255 0 mass=255 carry=1
+inventory 1 255 690 mass=255 carry=0
+inventory 1 255 65530 mass=255 carry=1
+inventory 1 511 0 mass=511 carry=1
+inventory 1 511 690 mass=511 carry=0
+inventory 1 511 65530 mass=511 carry=1
+inventory 127 1 0 mass=127 carry=1
+inventory 127 1 690 mass=127 carry=0
+inventory 127 1 65530 mass=127 carry=1
+inventory 127 255 0 mass=32385 carry=0
+inventory 127 255 690 mass=32385 carry=0
+inventory 127 255 65530 mass=32385 carry=0
+inventory 127 511 0 mass=-639 carry=0
+inventory 127 511 690 mass=-639 carry=1
+inventory 127 511 65530 mass=-639 carry=0
+inventory 255 1 0 mass=255 carry=1
+inventory 255 1 690 mass=255 carry=0
+inventory 255 1 65530 mass=255 carry=1
+inventory 255 255 0 mass=-511 carry=0
+inventory 255 255 690 mass=-511 carry=1
+inventory 255 255 65530 mass=-511 carry=0
+inventory 255 511 0 mass=-767 carry=0
+inventory 255 511 690 mass=-767 carry=0
+inventory 255 511 65530 mass=-767 carry=0
