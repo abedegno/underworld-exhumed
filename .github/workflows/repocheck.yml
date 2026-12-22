@@ -38,3 +38,5 @@ jobs:
         run: CLANG=clang-18 python3 tools/pathcheck.py
       - name: Check projectile motion and collisions against DOS
         run: CLANG=clang-18 python3 tools/projectilecheck.py
+      - name: Check creature decisions against DOS
+        run: CLANG=clang-18 python3 tools/decisioncheck.py

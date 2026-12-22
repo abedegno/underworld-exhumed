@@ -111,6 +111,21 @@ ten-step sight limit and the different flood limits (UW1 32, UW2 40).
 The native probe also checks that a full 63-square direct path rejects another
 step and that a new route can start immediately afterward.
 
+## Creature decisions
+
+Run `python3 tools/decisioncheck.py` to compare both ports with recorded
+Turbo C decisions. Add `--dos` to repeat each DOS run twice. The probe
+sets up a live target at known offsets in eighths of a tile. At an offset
+of (256, 0), the squared distance wraps to zero on DOS. The probe calls the
+decision routines directly, bypassing the usual distance filter for inactive
+creatures. It records requests for melee (1), pursuit (2), flight (4),
+magic (8) and missile attacks (16) as a bit mask. It does not execute them.
+
+Other cases check hearing and sight with a fixed line-of-sight result,
+flee thresholds with controlled dice, danger tolerance, guard goal
+restoration and turn limits. UW1 and UW2 keep separate transcripts because
+their attack sequences and level-specific behaviour differ.
+
 ## Projectile motion and collisions
 
 Run `python3 tools/projectilecheck.py` for the native checks or add `--dos`

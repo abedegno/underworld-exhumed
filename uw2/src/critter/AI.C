@@ -334,7 +334,7 @@ void far crit_offense(void)
     signed char dy;
     unsigned char attacked = 0;
     unsigned char how = 4;
-    unsigned dist;
+    uint16 dist;    /* squared fine distance wraps at 65536, as in set_up_target */
     unsigned homedist;
 
     if (!control)
@@ -541,7 +541,7 @@ unsigned char far crit_missile_attack(void)
 void far crit_defense(void)
 {
     unsigned char head;
-    unsigned dist;
+    uint16 dist;    /* squared fine distance wraps at 65536, as in set_up_target */
 
     if (!control)
         return;
@@ -659,7 +659,7 @@ unsigned char far crit_avoid_player(unsigned char heading, int how)
     unsigned char newh;
     unsigned char diff;
     register int py;
-    register unsigned dist;
+    register uint16 dist;    /* squared fine distance wraps at 65536, as in set_up_target */
 
     plyr = Obj_IntTMem(1);
     px = (OBJ_HOMEX(plyr) << 3) + OBJ_FINEX(plyr);
@@ -735,7 +735,7 @@ void far crit_talk(void)
 void far check_out_player(void)
 {
     unsigned char head;
-    unsigned dist;
+    uint16 dist;    /* squared fine distance wraps at 65536, as in set_up_target */
 
     if (OBJ_SPEED(meptr) <= 0 || player->drawn) {
         SET_GTARG(meptr, 1);
