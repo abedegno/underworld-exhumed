@@ -4,6 +4,7 @@ For players. Each release's notes are drafted from here. Releases are tagged `uw
 
 ## Unreleased
 
+- **Fixed** fast diagonal movement and wall rebounds now use the original DOS arithmetic. Crowded tiles can no longer overrun the eight-object collision list.
 - **Fixed:** homing darts now follow the original DOS trajectory when tracking a lower target. The port used a wider number for the height difference, which could change the dart's pitch.
 
 ## 1.2.8 (22 December 2026)

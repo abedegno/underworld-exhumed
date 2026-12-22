@@ -111,6 +111,17 @@ ten-step sight limit and the different flood limits (UW1 32, UW2 40).
 The native probe also checks that a full 63-square direct path rejects another
 step and that a new route can start immediately afterward.
 
+## Projectile motion and collisions
+
+Run `python3 tools/projectilecheck.py` for the native checks or add `--dos`
+to repeat each Turbo C run twice. Both games use synthetic arrows and
+fireballs at all 32 pitches with fixed diagonal direction components and
+flat ground. The fireball speed of 96 stresses 16-bit arithmetic. The test
+compares initial velocity, step increments, collision ordering and vertical
+targets, then checks wall reflection and impact. It does not simulate a
+complete flight or apply damage. A native-only case checks that nine
+overlapping objects retain the first eight and the next scan starts empty.
+
 ## Controlled combat integration check
 
 After `make -C uw1 check` or `make -C uw2 check`, run

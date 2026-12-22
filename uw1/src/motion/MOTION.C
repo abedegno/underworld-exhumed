@@ -239,7 +239,9 @@ unsigned char far space_to_motion(char pos, char check)
     else
         MP.step[MP.major] = 0xE000;
     if (MP.vel[MP.major] != 0) {
-        MP.step[MP.minor] = MP.step[MP.major] / 0x100 * MP.vel[MP.minor] / MP.vel[MP.major] << 8;
+        /* Turbo C wraps the product before dividing. The step can be negative. */
+        MP.step[MP.minor] = (int16)(MP.step[MP.major] / 0x100 * MP.vel[MP.minor])
+                            / MP.vel[MP.major] * 0x100;
         /* a 16-bit int multiply, as Turbo C's (imul, then cwd): it wraps when the mover is fast
            and the step long, as the first step after a restore is (check_physics caps it at 40h
            units, and a restore keeps the player's speed). On the host it kept 32 bits (issue
@@ -437,8 +439,9 @@ unsigned char far rehead(uint16 heading)
         Ppd.heading = heading + t * CP->bounce;
     }
     if ((CP->flags & 0x80) == 0) {
-        CP->impact += CP->speed * (15 - CP->bounce) / 15;
-        CP->speed = CP->speed * CP->bounce / 15;
+        /* Both products wrap to signed 16 bits before division on DOS. */
+        CP->impact += (int16)(CP->speed * (15 - CP->bounce)) / 15;
+        CP->speed = (int16)(CP->speed * CP->bounce) / 15;
     }
     CP->heading = Ppd.heading;
     return 1;
