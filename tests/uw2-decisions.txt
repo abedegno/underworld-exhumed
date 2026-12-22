@@ -1,0 +1,113 @@
+target 0 0 mode0 d0 off1 def1 face4 avoid 0 32 32 64 96 192 224 224
+target 0 0 mode1 d0 off1 def1 face4 avoid 0 32 32 64 96 192 224 224
+target 0 0 mode2 d0 off1 def1 face4 avoid 0 32 32 64 96 192 224 224
+target 9 0 mode0 d81 off1 def1 face2 avoid 224 0 32 128 160 160 192 224
+target 9 0 mode1 d81 off1 def1 face2 avoid 224 0 32 128 160 160 192 224
+target 9 0 mode2 d81 off1 def1 face2 avoid 224 0 32 128 160 160 192 224
+target 10 0 mode0 d100 off2 def1 face2 avoid 0 32 64 96 128 160 192 224
+target 10 0 mode1 d100 off8 def1 face2 avoid 0 32 64 96 128 160 192 224
+target 10 0 mode2 d100 off16 def1 face2 avoid 0 32 64 96 128 160 192 224
+target 11 0 mode0 d121 off2 def1 face2 avoid 0 32 64 96 128 160 192 224
+target 11 0 mode1 d121 off8 def1 face2 avoid 0 32 64 96 128 160 192 224
+target 11 0 mode2 d121 off16 def1 face2 avoid 0 32 64 96 128 160 192 224
+target 12 0 mode0 d144 off2 def0 face7 avoid 0 32 64 96 128 160 192 224
+target 12 0 mode1 d144 off8 def0 face7 avoid 0 32 64 96 128 160 192 224
+target 12 0 mode2 d144 off16 def0 face7 avoid 0 32 64 96 128 160 192 224
+target 24 0 mode0 d576 off2 def4 face7 avoid 0 32 64 96 128 160 192 224
+target 24 0 mode1 d576 off8 def8 face7 avoid 0 32 64 96 128 160 192 224
+target 24 0 mode2 d576 off16 def16 face7 avoid 0 32 64 96 128 160 192 224
+target -18 -1 mode0 d325 off2 def4 face7 avoid 0 32 64 96 128 160 192 224
+target -18 -1 mode1 d325 off8 def8 face7 avoid 0 32 64 96 128 160 192 224
+target -18 -1 mode2 d325 off16 def16 face7 avoid 0 32 64 96 128 160 192 224
+target 255 0 mode0 d65025 off2 def4 face7 avoid 0 32 64 96 128 160 192 224
+target 255 0 mode1 d65025 off8 def8 face7 avoid 0 32 64 96 128 160 192 224
+target 255 0 mode2 d65025 off16 def16 face7 avoid 0 32 64 96 128 160 192 224
+target 256 0 mode0 d0 off1 def1 face4 avoid 0 32 32 64 96 192 224 224
+target 256 0 mode1 d0 off1 def1 face4 avoid 0 32 32 64 96 192 224 224
+target 256 0 mode2 d0 off1 def1 face4 avoid 0 32 32 64 96 192 224 224
+target 256 9 mode0 d81 off1 def1 face0 avoid 224 64 96 96 128 160 160 192
+target 256 9 mode1 d81 off1 def1 face0 avoid 224 64 96 96 128 160 160 192
+target 256 9 mode2 d81 off1 def1 face0 avoid 224 64 96 96 128 160 160 192
+target 256 10 mode0 d100 off2 def1 face0 avoid 0 32 64 96 128 160 192 224
+target 256 10 mode1 d100 off8 def1 face0 avoid 0 32 64 96 128 160 192 224
+target 256 10 mode2 d100 off16 def1 face0 avoid 0 32 64 96 128 160 192 224
+target 256 11 mode0 d121 off2 def1 face0 avoid 0 32 64 96 128 160 192 224
+target 256 11 mode1 d121 off8 def1 face0 avoid 0 32 64 96 128 160 192 224
+target 256 11 mode2 d121 off16 def1 face0 avoid 0 32 64 96 128 160 192 224
+target 256 12 mode0 d144 off2 def4 face7 avoid 0 32 64 96 128 160 192 224
+target 256 12 mode1 d144 off8 def8 face7 avoid 0 32 64 96 128 160 192 224
+target 256 12 mode2 d144 off16 def16 face7 avoid 0 32 64 96 128 160 192 224
+target 256 16 mode0 d256 off2 def4 face7 avoid 0 32 64 96 128 160 192 224
+target 256 16 mode1 d256 off8 def8 face7 avoid 0 32 64 96 128 160 192 224
+target 256 16 mode2 d256 off16 def16 face7 avoid 0 32 64 96 128 160 192 224
+target 256 17 mode0 d289 off2 def4 face7 avoid 0 32 64 96 128 160 192 224
+target 256 17 mode1 d289 off8 def8 face7 avoid 0 32 64 96 128 160 192 224
+target 256 17 mode2 d289 off16 def16 face7 avoid 0 32 64 96 128 160 192 224
+target 257 0 mode0 d513 off2 def4 face7 avoid 0 32 64 96 128 160 192 224
+target 257 0 mode1 d513 off8 def8 face7 avoid 0 32 64 96 128 160 192 224
+target 257 0 mode2 d513 off16 def16 face7 avoid 0 32 64 96 128 160 192 224
+target 180 183 mode0 d353 off2 def4 face7 avoid 0 32 64 96 128 160 192 224
+target 180 183 mode1 d353 off8 def8 face7 avoid 0 32 64 96 128 160 192 224
+target 180 183 mode2 d353 off16 def16 face7 avoid 0 32 64 96 128 160 192 224
+target 470 470 mode0 d48584 off2 def4 face7 avoid 0 32 64 96 128 160 192 224
+target 470 470 mode1 d48584 off8 def8 face7 avoid 0 32 64 96 128 160 192 224
+target 470 470 mode2 d48584 off16 def16 face7 avoid 0 32 64 96 128 160 192 224
+sense 1 0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+sense 1 1 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+sense 2 0 2/0 2/0 2/0 2/0 2/0 2/0 2/0 2/0
+sense 2 1 0/1 0/1 2/0 2/0 2/0 2/0 2/0 0/1
+sense 3 0 2/0 2/0 2/0 2/0 2/0 2/0 2/0 2/0
+sense 3 1 0/1 0/1 2/0 2/0 2/0 2/0 2/0 0/1
+sense 4 0 2/0 2/0 2/0 2/0 2/0 2/0 2/0 2/0
+sense 4 1 0/1 0/1 2/0 2/0 2/0 2/0 2/0 0/1
+sense 5 0 2/0 2/0 2/0 2/0 2/0 2/0 2/0 2/0
+sense 5 1 0/1 0/1 2/0 2/0 2/0 2/0 2/0 0/1
+sense 6 0 2/0 2/0 2/0 2/0 2/0 2/0 2/0 2/0
+sense 6 1 0/1 0/1 2/0 2/0 2/0 2/0 2/0 0/1
+sense 7 0 2/0 2/0 2/0 2/0 2/0 2/0 2/0 2/0
+sense 7 1 0/1 0/1 2/0 2/0 2/0 2/0 2/0 0/1
+sense 8 0 1/0 1/0 1/0 1/0 1/0 1/0 1/0 1/0
+sense 8 1 1/0 1/0 1/0 1/0 1/0 1/0 1/0 1/0
+sense 9 0 1/0 1/0 1/0 1/0 1/0 1/0 1/0 1/0
+sense 9 1 1/0 1/0 1/0 1/0 1/0 1/0 1/0 1/0
+sense 10 0 1/0 1/0 1/0 1/0 1/0 1/0 1/0 1/0
+sense 10 1 1/0 1/0 1/0 1/0 1/0 1/0 1/0 1/0
+flee 0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+flee 7 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+flee 8 1/1 1/1 1/1 0/1 1/1 1/1 1/1 0/1 1/1 1/1 1/1 0/1 1/1 1/1 1/1 0/1
+flee 16 1/1 1/1 1/1 0/1 1/1 1/1 1/1 0/1 1/1 1/1 0/1 0/1 1/1 1/1 0/1 0/1
+flee 32 1/1 1/1 0/1 0/1 1/1 1/1 0/1 0/1 1/1 1/1 0/1 0/1 1/1 0/1 0/1 0/1
+flee 48 1/1 0/1 0/1 0/1 1/1 0/1 0/1 0/1 1/1 0/1 0/1 0/1 1/1 0/1 0/1 0/1
+flee 49 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+flee 64 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0 0/0
+danger 0 4 4
+danger 1 0 0
+danger 2 0 0
+danger 3 0 0
+goal 2 5 9 0 2 0 0
+goal 3 5 9 0 2 0 0
+goal 4 5 9 4 4 1 0
+turn 0 0 240 240 3
+turn 0 31 15 15 3
+turn 0 32 16 16 3
+turn 0 63 16 16 3
+turn 0 64 240 16 0
+turn 0 127 240 16 0
+turn 0 128 240 208 0
+turn 0 192 240 208 0
+turn 0 193 208 208 3
+turn 0 224 208 208 3
+turn 0 225 209 209 3
+turn 0 255 239 239 3
+turn 1 0 240 240 3
+turn 1 31 240 15 3
+turn 1 32 240 16 3
+turn 1 63 240 16 3
+turn 1 64 240 16 3
+turn 1 127 240 16 3
+turn 1 128 240 208 3
+turn 1 192 240 208 3
+turn 1 193 240 208 3
+turn 1 224 240 208 3
+turn 1 225 240 209 3
+turn 1 255 240 239 3

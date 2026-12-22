@@ -4,6 +4,7 @@ For players. Each release's notes are drafted from here. Releases are tagged `uw
 
 ## Unreleased
 
+- **Fixed** active creatures now use the DOS distance calculation for combat, facing and player avoidance. At certain long distances, the ports could choose a different action.
 - **Fixed** fast diagonal movement and wall rebounds now use the original DOS arithmetic. Crowded tiles can no longer overrun the eight-object collision list.
 - **Fixed:** homing darts now follow the original DOS trajectory when tracking a lower target. The port used a wider number for the height difference, which could change the dart's pitch.
 
