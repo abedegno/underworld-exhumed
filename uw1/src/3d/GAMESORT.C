@@ -265,6 +265,12 @@ void far do_objsort(union Link far *link)
     next = Obj_PtrTMem(link);
     while (next && visited < 60) {
         register signed char *data;
+#ifndef __TURBOC__
+        /* Held objects already use entries in the 60-object sort buffer. DOS
+           writes beyond it when these and the tile's list exceed that total. */
+        if (n >= 60)
+            break;
+#endif
         candidate = held = 0;
         item = OBJ_ITEM(next);
         if (item == ITEM_BRIDGE || (item >> 4) == CLASS_DOOR || item == ITEM_MOVING_DOOR) {

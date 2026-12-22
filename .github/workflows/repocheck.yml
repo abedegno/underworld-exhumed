@@ -26,3 +26,5 @@ jobs:
         run: CLANG=clang-18 python3 tools/callbackcheck.py
       - name: Check conversation heap allocation and exhaustion
         run: CLANG=clang-18 python3 tools/convheapcheck.py
+      - name: Check renderer sorting and buffer capacity
+        run: CLANG=clang-18 python3 tools/objsortcheck.py
