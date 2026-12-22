@@ -121,3 +121,44 @@ interpreter dependencies are test adapters that fail if the converter uses them
 instead of stopping at the failed allocation. This checks the failure boundary,
 while the complete instrumented replay establishes the actual game error message.
 UW2 buffer relocation and malformed scripts remain separate investigation topics.
+
+
+## Renderer object sorting follow-up
+
+The four GAMESORT.C null-link warnings are false positives across the call boundary.
+clear_objsort deliberately passes null when only held objects should be drawn.
+Obj_PtrTMem returns null for a null link in both games. The loop containing the
+flagged reads therefore cannot run for that input. The regression compiles the
+actual lookup function from OBJECTS.C together with GAMESORT.C and checks null and
+empty lists, objects held for the column, deferred objects and a normal linked list.
+Drawing calls are captured by a test adapter with a synthetic camera in pick mode.
+Shading and actual rasterisation are outside this test's scope.
+
+An additional boundary test found a native global buffer overflow in both games.
+One held object plus a 60-object tile list writes sortdata[60] in set_sds and later
+objptrs[60]. The visited counter limits only the tile list, while n includes held
+objects. Its increment stops at 60 but the loop continues storing that entry.
+AddressSanitizer reports the first out-of-bounds write on the unpatched code.
+
+The native loop now stops when n reaches 60. The test checks that the held object
+and the first 59 list objects are drawn once and the remaining object is omitted.
+This protects the fixed capacity rather than reproducing DOS's out-of-bounds
+writes. The Turbo C source path is unchanged and the exact binary gates still
+apply. No overflow was reproduced from a player's recording. The reproduction
+uses synthetic valid links and does not establish a particular shipped scene
+that reaches this limit.
+
+Run `python3 tools/objsortcheck.py` from the repository root. CI runs it on Linux
+with Clang 18 and AddressSanitizer. The compiler uses -fno-common so tentative
+array definitions receive sanitizer red zones. The ordinary native and web replay
+suites check that existing scenes remain equivalent to DOS.
+
+A second sanitizer test found an overflow in the deferred queues. Each nine-word
+queue contains its count plus eight object entries, but DOS allows a ninth object.
+On the host the ninth holdtmp entry overruns that global array. A ninth refugees
+entry instead overwrites the next row's count. The native capacity is now eight
+objects. Overflow candidates follow the existing queue-full path and are drawn
+in the current tile. The test queues ten animated objects, verifies that eight
+are deferred and two drawn immediately, and checks that all ten are drawn once
+after the deferred queue is flushed. The DOS comparison path keeps its original
+constant nine so the byte-identical binary gate remains applicable.
