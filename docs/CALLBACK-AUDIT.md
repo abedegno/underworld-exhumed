@@ -61,3 +61,33 @@ not automatic guards.
 
 These scans are triage. Existing DOS assumptions should be checked through the
 replay dumps and the exact binary gate before any further source changes.
+
+## Conversation heap follow-up
+
+Run `python3 tools/convheapcheck.py` to exercise the actual BABL.C allocators with
+synthetic memory. The test includes the source with its native compiler flags and
+uses linker section collection to discard unrelated interpreter functions. It
+checks allocation spacing, DOS-sized tags, failed oversized requests, full heap
+exhaustion, and freeing/reusing a block. It requires no game assets.
+
+The test confirms that UW1's valid free is ignored by its mismatched tag comparison,
+while UW2 makes the block available again. The source already documents this UW1
+behaviour. The test preserves it. Exhaustion returns null in both games. This is a
+unit test of the native allocator, not a DOS replay or a complete conversation test.
+
+Tracing Clang's conversation warnings gives these results.
+
+- Both load_script uninitialised-buffer reports follow open_arc failure.
+  pfatal_code exits on that branch, so bab_free cannot receive that buffer.
+- Both convert_string null-write reports start with bab_malloc returning null.
+  FARNULLTRAP initially substitutes the port's vector-table copy. Later pointer
+  calculations use buffer itself. This exhausted-heap path remains a DOS assumption
+  requiring a dedicated DOS comparison before changing the interpreter.
+- UW2 bab_realloc's null-header warning comes from that same failed allocation
+  flowing through add_to. It is not evidence of an independently reachable failure
+  with a valid allocated block.
+
+No new native-only conversation crash was confirmed by this investigation. The
+focused probe covers allocator behaviour. Conversation expansion under exhaustion,
+UW2 buffer relocation during substitution, and malformed script data remain open
+for targeted DOS/native tests. No production conversation code was changed.
