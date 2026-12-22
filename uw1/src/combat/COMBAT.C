@@ -352,12 +352,13 @@ void far do_damage(int type)
         damage = rollem(quot, 6);
     if (rem != 0)
         damage += rollem(1, rem);
-    ddone = damage * power >> 7;
+    /* DOS keeps the low word of IMUL before the signed shift. */
+    ddone = (int16)(damage * power) >> 7;
     ddone += hitangle;
     if (hitobj == 1)
-        play_effect_here(3, 0x40, ddone << 2);
+        play_effect_here(3, 0x40, (uint16)ddone << 2);
     else
-        play_effect(4, (targx << 3) + OBJ_FINEX(def), (targy << 3) + OBJ_FINEY(def), ddone << 2);
+        play_effect(4, (targx << 3) + OBJ_FINEX(def), (targy << 3) + OBJ_FINEY(def), (uint16)ddone << 2);
     if (item >> 6 == MAJOR_CREATURE) {
         int armour;
 

@@ -30,3 +30,5 @@ jobs:
         run: CLANG=clang-18 python3 tools/objsortcheck.py
       - name: Check UW2 conversation buffer growth against DOS
         run: CLANG=clang-18 python3 tools/convgrowthcheck.py
+      - name: Check combat, movement and inventory arithmetic against DOS
+        run: CLANG=clang-18 python3 tools/intwidthcheck.py

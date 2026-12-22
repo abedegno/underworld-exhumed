@@ -197,3 +197,41 @@ intentional change. It writes only after both DOS runs agree with the native
 result and the fixture's text assertions pass. CI runs the native comparison.
 These bounded cases do not cover near-64K strings, arbitrary recursion or malformed
 conversation scripts.
+
+## Combat, movement and inventory integer widths
+
+A DOS/native probe found a remaining difference in both games' do_damage. Turbo C
+keeps the low 16 bits of damage times power before shifting right by seven. The
+native multiplication kept 32 bits, so assigning the shifted result later did not
+restore the DOS result. For example, a synthetic roll of 129 at power 255 against
+armour 5 passed damage 251 to damage_item on the unpatched host, while DOS passed
+zero after its wrapped intermediate was clamped by the armour check.
+
+The product is now cast to int16 before the shift. That permits negative wrapped
+intermediates. The subsequent sound-volume left shifts use uint16 to avoid shifting
+a negative signed value in modern C while preserving the same low byte. Shift
+sanitization caught the old signed shift, and the corrected probe compares the
+sound-volume byte with DOS as well. Both exact binary gates pass with these casts.
+
+The probe extracts unchanged production functions for both compilers. Its dice
+adapter returns maximum faces. Damage delivery records the byte that would be
+passed to damage_item, and graphics and sound use recording adapters. It is a
+calculation test, not a complete fight or a recording of a naturally occurring hit.
+No player recording has been captured for these high-roll cases.
+
+| Per-game cases | Coverage | Result |
+| --- | --- | --- |
+| 168 combat | Eight rolls through 255, seven power values through 255 and three armour values | 21 differed before the product cast, all match afterward |
+| 72 movement | Seven movement states and state restoration, with nine carried weights through 65535 and a maximum of 690 | Match DOS using the existing weight-wrap casts |
+| 27 inventory | Three stack masses, three quantities through 511 and three carried weights | ItemWeight and EncumCheck match DOS |
+
+Movement uses bounded speed inputs and Swimming 30. Inventory tests stacks, with
+container traversal excluded. The probe does not cover the complete physics loop,
+random-roll probabilities, every combat branch or recursive container weights.
+
+Run `python3 tools/intwidthcheck.py` to compare native results with the committed
+synthetic DOS transcripts. Add `--dos` to compile the same function bodies with
+Turbo C++ 1.01 and compare two fresh DOS executions per game. The native probe uses
+AddressSanitizer and non-recovering shift checks. CI runs the native comparison
+without game assets or the DOS toolchain. The shared routine-extraction helper is
+also used by the conversation-growth test, whose comparison still passes.

@@ -22,12 +22,12 @@ FUNCTIONS = ('ovr095_0', 'tag_check', 'bab_malloc', 'bab_free', 'bab_realloc',
              'conv_local_ovr095_2030')
 
 
-def routines(source):
+def routines(source, names=FUNCTIONS):
     # Mask comments and literals while retaining offsets into the original text.
     masked = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
                     lambda match: ' ' * len(match[0]), source, flags=re.S)
     result = []
-    for name in FUNCTIONS:
+    for name in names:
         match = re.search(r'(?m)^[^\n;{}]*\b' + name + r'\([^;{]*\)\s*\{', masked)
         if not match:
             raise RuntimeError('Cannot find production routine ' + name)
