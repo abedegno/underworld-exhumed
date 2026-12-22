@@ -621,7 +621,8 @@ void far trap_obj_del(union Link far *head, struct Object far *obj)
 }
 /* gronk_area callback: notes a temporary (wandering, created) object near
    ObjRunCodeAround, other than the player. */
-char far is_this_wandering(int x, int y, struct Object far *obj)
+char far is_this_wandering(int x, int y, struct Object far *obj,
+                           struct Tile far *tile, unsigned char src)
 {
     struct Object far *p = obj;
     if (OBJ_TEMP(p) &&
@@ -636,7 +637,7 @@ char far dont_create_wandering_monster_here(struct Object far *obj)
 {
     CreatedObjectFound_dseg_5c99_1D9A = 0;
     ObjRunCodeAround = obj;
-    gronk_area(obj, 1, (SpellFn)is_this_wandering, 0, 0, 4);
+    gronk_area(obj, 1, is_this_wandering, 0, 0, 4);
     return CreatedObjectFound_dseg_5c99_1D9A;
 }
 /* For the wandering monster and door updates: 0 when the player is within 8 squares of

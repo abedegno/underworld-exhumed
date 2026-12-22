@@ -377,7 +377,8 @@ char far hit_critter_goal(char goal, char attitude, struct Object far *npc, int 
 
 /* Ally (UW2's Charm): unless resisted the critter becomes the player's ally and friendly
    (attitude 3), and one that was not an ally already gets goal 2. */
-char far sp_charm(int x, int y, struct Object far *target)
+char far sp_charm(int x, int y, struct Object far *target,
+                  struct Tile far *tile, unsigned char src)
 {
     if (check_res(target, 1, DMG_MAGIC)) {
         put_effect(target, 7, 4, 0, 7, x, y);
@@ -538,7 +539,7 @@ SpellFn area_spells[4] = {
 };
 
 SpellFn area1_spells[5] = {
-    sp_fear, sp_ward_undead, (SpellFn)sp_charm, sp_poison, sp_hold
+    sp_fear, sp_ward_undead, sp_charm, sp_poison, sp_hold
 };
 
 /* Area spells (class 6): the handler acts 3d4 times on the squares within 2 of the square

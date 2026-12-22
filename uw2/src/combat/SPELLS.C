@@ -376,7 +376,8 @@ char far hit_critter_goal(char goal, char attitude, int gtarg, struct Object far
 /* Charm: whether a critter can be charmed is a character of string 0x15E (or 0x15F for
    whoami 0x8C and up) indexed by its whoami, '+' meaning yes. A charmed critter becomes
    friendly (goal 8, attitude 3) and, in the Pits of Carnage, leaves the fight. */
-char far sp_charm(int x, int y, struct Object far *target)
+char far sp_charm(int x, int y, struct Object far *target,
+                  struct Tile far *tile, unsigned char src)
 {
     char far *str;
     int whoami;
@@ -737,7 +738,7 @@ struct AreaSpell area_spells[8] = {
 };
 
 SpellFn area1_spells[8] = {
-    sp_bleed, sp_fear, sp_ward_undead, (SpellFn)sp_charm, sp_poison, sp_hold, sp_smite,
+    sp_bleed, sp_fear, sp_ward_undead, sp_charm, sp_poison, sp_hold, sp_smite,
     sp_study_monster
 };
 
