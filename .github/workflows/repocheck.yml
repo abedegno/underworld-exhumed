@@ -24,3 +24,5 @@ jobs:
       - run: make repocheck
       - name: Check callback signatures in both games
         run: CLANG=clang-18 python3 tools/callbackcheck.py
+      - name: Check conversation heap allocation and exhaustion
+        run: CLANG=clang-18 python3 tools/convheapcheck.py
