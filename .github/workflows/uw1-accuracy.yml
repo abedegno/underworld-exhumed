@@ -49,6 +49,8 @@ jobs:
           persist-credentials: false
           submodules: true
       - uses: ./.github/actions/uw1-linux-tools
+        with:
+          full: "true"
       - uses: ./.github/actions/uw1-assets
         with:
           deploy-key: ${{ secrets.UW1_ASSETS_DEPLOY_KEY }}
@@ -60,6 +62,10 @@ jobs:
           set -o pipefail
           mkdir -p "$RUNNER_TEMP/logs"
           make -C uw1 test 2>&1 | tee "$RUNNER_TEMP/logs/make-test.log"
+      - name: Controlled combat overflow through DOS and native game paths
+        run: |
+          set -o pipefail
+          exhume/.venv/bin/python tools/combatcheck.py --game uw1 --negative 2>&1 | tee "$RUNNER_TEMP/logs/combatcheck.log"
       # Only pictures and text logs: the difference pictures of a session that differs from its
       # golden, the port's own log of each replay, and this run's output. Never the state dumps,
       # the saved games, objects, EXEs or anything else under build/.

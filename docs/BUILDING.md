@@ -100,6 +100,35 @@ Cheats are a test's alone. A script with a `cheat` line is refused unless the en
 
 A session that uses cheats is a setup session, `tests/replay/setup/NAME/` (`session.script`, `session.rec`, `session.cfg`), made by the port from its script with Exhume's `tools/enhcheck.py setup record NAME` and checked by `enhcheck.py setup check` (its cheats ran, and two replays write the same saved game). Another session names it in `stage_from` (`[replay] stage_from`, or an enhanced session's `stage_from` file) as `setup/NAME`: the saved game it writes is then made by the port's replay of it, in `replay.py golden` and `verify` alike, and the golden keeps that saved game's digests. So a session recorded in DOS can start from it, and DOS still judges what that session does. UW1's `tooheavy` is one ([BUILDING.md](../uw1/docs/BUILDING.md#the-sessions)).
 
+## Controlled combat integration check
+
+After `make -C uw1 check` or `make -C uw2 check`, run
+`exhume/.venv/bin/python tools/combatcheck.py --game uw1 --negative` (or `--game uw2`).
+For UW2, use `uw2/.venv/bin/python` when its dependencies are installed there.
+It needs the usual native dependencies, the game data, Turbo C++/TASM and DOSBox-X.
+The accuracy workflows run this check for each game on Linux.
+`python3 tools/aiturncheck.py --dos` separately compares 168 creature-turning cases
+per game with Turbo C, including negative direction components. Without `--dos`
+it checks the committed transcripts using AddressSanitizer and the shift sanitizer.
+
+The checker copies the working sources and exact-build linker inputs into a disposable
+workspace. It forces rolled damage 160 and power 255 only on player-to-creature hits
+in that copy. It then runs real melee attacks through armour, health and effects,
+compares the complete DOS/native replay checkpoints using the usual relocation masks,
+and checks that each target retains its health. `--negative` restores the old product
+in the disposable native build and requires both a health change and a replay mismatch.
+This is a controlled integration fixture, not evidence of a naturally occurring roll.
+The fixture is never applied to a shipped build.
+
+The committed recordings, configurations and input scripts are under
+`uw1/tests/replay/integration/combat` and `uw2/tests/replay/integration/combat`.
+UW1 starts from the existing headless setup. UW2 creates its castle setup through
+test cheats and the game's normal save command. No game assets or saved games are
+committed. `--work /path/to/new-directory` retains the local sources, logs, saves
+and state dumps for inspection. Those outputs contain game data and must stay local.
+Without `--work`, successful runs remove their temporary workspace. Failed runs
+retain it and print its location.
+
 ## Continuous integration
 
 One set of workflows in `.github/` serves both games. They are rendered from Exhume's CI templates with this repository's values in `ci.toml` (`python3 exhume/tools/citemplates.py --vars ci.toml .`), so they are never edited by hand. Each job runs once per game, in that game's folder. A change under `uw1/` runs only UW1's jobs, and likewise `uw2/`; a change to `exhume`, `docs/`, `.github/` or `ci.toml` runs both.

@@ -951,18 +951,19 @@ unsigned char far turn_real_fine(signed char dx, signed char dy)
     lx = dy;
     if (dist == 0)
         return 1;
+    /* DOS promotes the unsigned 16-bit divisor to signed long. */
     if (lx == dist)
         sy = 0x7FFF;
     else if (-lx == dist)
         sy = 0x8000;
     else
-        sy = (lx << 15) / dist;
+        sy = (lx * 32768) / (int32)dist;
     if (ly == dist)
         sx = 0x7FFF;
     else if (-ly == dist)
         sx = 0x8000;
     else
-        sx = (ly << 15) / dist;
+        sx = (ly * 32768) / (int32)dist;
     ang = cAtan2(sy, sx);
     want = 0x40 - (ang >> 8) & 0xFF;
     diff = want - cur;

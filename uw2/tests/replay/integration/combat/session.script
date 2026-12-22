@@ -1,0 +1,26 @@
+# Controlled combat replay against the castle guard (object 254, initially 117 HP).
+# Disposable builds force rolled damage 160 and power 255 only on real hits.
+# Five swings yield three hits; the fixed DOS/native path leaves health unchanged.
+9000 key esc
+12000 key enter
+15000 key enter
+17000 down shift
+17100 key d
+17300 key d
+17500 key d
+17700 key d
+17800 up shift
+18000 down w
+18200 up w
+19000 key f1
+19300 move 160 90
+20000 mdown 160 90 right
+20900 mup 160 90 right
+21500 mdown 160 90 right
+22400 mup 160 90 right
+23000 mdown 160 90 right
+23900 mup 160 90 right
+24500 mdown 160 90 right
+25400 mup 160 90 right
+26000 mdown 160 90 right
+26900 mup 160 90 right

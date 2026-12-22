@@ -2,6 +2,12 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw2-vX.Y.Z` (before the move to Underworld Exhumed, `vX.Y.Z`).
 
+## 1.2.8 (22 December 2026)
+
+- **Fixed:** combat damage scaling now keeps the original game's 16-bit multiplication. At high damage and power values, the port could inflict damage where DOS reduces the hit to zero. Existing saves remain compatible.
+- **Fixed:** creatures now turn toward targets using signed direction components as DOS does. A negative component could be divided as unsigned in the port and send the creature the wrong way.
+- **Maintenance:** added DOS arithmetic checks and controlled full-game combat replays, including a check that the previous calculation changes the target's health.
+
 ## 1.2.7 (22 December 2026)
 
 - **Fixed:** a conversation that runs out of script memory now stops with the game's low-memory error A004 instead of a host fault. Existing saves remain compatible.
