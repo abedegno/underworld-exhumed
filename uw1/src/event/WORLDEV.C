@@ -62,7 +62,23 @@ unsigned char far IsMobElem(struct Object far *obj);
 /* name: 1: ovr107_0 (UW2's find_good_x_and_y, the same bytes). A breadth-first search
    outward from (x, y), at most 20 tiles a ring, for a tile within the 9x9 box around it
    where the object fits. */
+/* The visited table has one word a column, 9 for the box's 10 columns (xmax = xmin + 9), and
+   the original clears 9 of its 18 bytes: the rest starts as whatever the stack held, and a
+   square of the last column reads and sets visited[9], past the end. The port alone has a
+   table of 10 words and clears all of it (docs/FINDINGS.md, "Finding room near a spot"). */
 #define VISITED(tx, ty) (visited[(tx) - xmin] & (1 << ((ty) - ymin)))
+#ifndef __TURBOC__
+/* port only, tests (tools/searchcheck.py): UW1PORT_SEARCH_PROBE reports each search on stderr,
+   where it started and the square it found; UW1PORT_SEARCH_POISON fills the visited table with
+   set bits before the search clears it, as the worst stack would leave it */
+#include <stdio.h>
+static void port_search_report(int x, int y, char clear, int found, int nx, int ny)
+{
+    if (getenv("UW1PORT_SEARCH_PROBE"))
+        fprintf(stderr, found ? "search-probe: from %d %d clear %d found %d %d\n"
+                              : "search-probe: from %d %d clear %d none\n", x, y, clear, nx, ny);
+}
+#endif
 #define VISIT(tx, ty) \
     if (!VISITED(tx, ty) && nnext < 20 \
         && (tx) >= xmin && (tx) <= xmax && (ty) >= ymin && (ty) <= ymax) { \
@@ -84,13 +100,23 @@ char far find_good_x_and_y(struct Object far *obj, int x, int y,
     union Link far *link;
     struct Object far *o;
     char cur_list[20][2], next_list[20][2];
+#ifdef __TURBOC__
     uint16 visited[9];
+#else
+    uint16 visited[10];         /* port only: room for the box's last column */
+#endif
     register char (*next)[2];
     register char (*cur)[2];
 
     memset(cur_list, 0, 0x14);
     memset(next_list, 0, 0x14);
+#ifdef __TURBOC__
     memset(visited, 0, 9);
+#else
+    if (getenv("UW1PORT_SEARCH_POISON"))
+        memset(visited, 0xFF, sizeof visited);
+    memset(visited, 0, sizeof visited);
+#endif
     xmin = max(1, x - 4);
     xmin = min(xmin, 0x3A);
     ymin = max(1, y - 4);
@@ -125,6 +151,9 @@ char far find_good_x_and_y(struct Object far *obj, int x, int y,
                           0, 8)) {
                 *nx = tx;
                 *ny = ty;
+#ifndef __TURBOC__
+                port_search_report(x, y, clear, 1, tx, ty);
+#endif
                 return 1;
             }
             switch (tile->type) {
@@ -164,6 +193,9 @@ char far find_good_x_and_y(struct Object far *obj, int x, int y,
             nnext = 0;
         }
     }
+#ifndef __TURBOC__
+    port_search_report(x, y, clear, 0, 0, 0);
+#endif
     return 0;
 }
 

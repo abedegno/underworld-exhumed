@@ -2,6 +2,10 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw2-vX.Y.Z` (before the move to Underworld Exhumed, `vX.Y.Z`).
 
+## Unreleased
+
+- **Fixed:** a teleport could refuse a destination that has free floor beside it, or put you on a farther square, and do so in one run and not in its replay. The game's search for room near a square never clears part of its table of squares already tried (a fault of the original, in DOS too, where it depends on what the program's stack held). The port now clears the whole table and gives it the room it was short of, so the result is the same every time. Found in the UW1 port, whose code here is the same.
+
 ## 1.2.9 (22 December 2026)
 
 - Fast diagonal movement and rebounds from walls now match the original DOS calculations.
