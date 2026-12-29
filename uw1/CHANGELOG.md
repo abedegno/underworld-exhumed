@@ -2,6 +2,10 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw1-vX.Y.Z`.
 
+## 1.0.8 (unreleased)
+
+- **Fixed:** hallucinating, for example after eating mushrooms, could close the game. One of the three effects, picked at random, darkens the view using memory that only DOS has. The view now goes dark as in DOS and comes back when the effect wears off. Existing saves remain compatible.
+
 ## 1.0.7 (22 December 2026)
 
 - Fast diagonal movement and rebounds from walls now match the original DOS calculations.
