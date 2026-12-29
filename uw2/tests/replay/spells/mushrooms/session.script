@@ -1,0 +1,16 @@
+# Load slot 1 and eat two mushrooms, letting each wear off (at most 20 seconds). The first ever
+# is always the 3D view's effect (set_cyb); the second drew the one that darkens the view
+# (random_light), where the port stopped. UW2 seeds rand from the time of day, so which of the
+# three comes is settled by the recording: made again from this script, it may be another. No input
+# while the view is dark: DOS darkens it with its own low memory, so that picture is the machine's
+# and no golden can hold it.
+14000 key esc
+16500 key esc
+20000 key enter
+23000 key enter
+30000 move 245 93
+30300 mdown 245 93 left
+30500 mup 245 93 left
+53000 mdown 245 93 left
+53200 mup 245 93 left
+76000 move 160 100

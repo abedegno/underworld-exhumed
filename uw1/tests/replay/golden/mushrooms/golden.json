@@ -1,0 +1,68 @@
+{
+ "format": 1,
+ "session": "mushrooms",
+ "recording": {
+  "path": "tests/replay/mushrooms.rec",
+  "sha256": "cf02ff35195aa0407f5fb211eb5267add49ae32b2d6fe6325f40399d512ed363"
+ },
+ "cfg": {
+  "path": "tests/replay/mushrooms.cfg",
+  "sha256": "62ce2d212701da5a4a9d1b722f8837a9d1d53715b40328c4194589480ebeea70"
+ },
+ "stage": {
+  "session": "setup/mushrooms",
+  "files": {
+   "SAVE1/BGLOBALS.DAT": "7b209016d2efd843bbc395dd17a2eb6dd39da73aab5c55c1aa3437c1d0f10615",
+   "SAVE1/DESC": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+   "SAVE1/LEV.ARK": "03df7842d6bd813ea1cddd5c70a2d206dd3f629f29f652986533bc1f54bc463e",
+   "SAVE1/PLAYER.DAT": "ebd008c428bc9433a0def508167821187d4309cff7405628024d1291da56f840"
+  }
+ },
+ "replay_build": {
+  "exe_sha256": "d65d1b4bcbb0cf935e3e40c650eecf11c867cd152fb0877bcc673dc4b135beb0"
+ },
+ "dos": {
+  "backend": "dosbox-x",
+  "runs": 2,
+  "identical": true
+ },
+ "digest": "BLAKE2b-64 of each section as DOS and the port are compared (tools/golden.py, canon)",
+ "saves": {
+  "SAVE1/BGLOBALS.DAT": "7b209016d2efd843bbc395dd17a2eb6dd39da73aab5c55c1aa3437c1d0f10615",
+  "SAVE1/DESC": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+  "SAVE1/LEV.ARK": "03df7842d6bd813ea1cddd5c70a2d206dd3f629f29f652986533bc1f54bc463e",
+  "SAVE1/PLAYER.DAT": "ebd008c428bc9433a0def508167821187d4309cff7405628024d1291da56f840"
+ },
+ "checkpoints": [
+  {"i":0,"ck":[1,1,1,0],"secs":{"PLYR":"c538c83f9e14ddbb","RAND":"8bd8c013246aa84c","CNTS":"9beb49d3cbb37d25","GFX":"65553ae13d465e15","PAL":"563d54ecf695bde1","CRTC":"b7a81f2b97e7f8a3","VGA":"afba826fc8f2ea41"},"png":"ck0000.png"},
+  {"i":1,"ck":[3,32768,3,0],"secs":{"PLYR":"c538c83f9e14ddbb","RAND":"8bd8c013246aa84c","CNTS":"1497182f8b79238d","GFX":"65553ae13d465e15","PAL":"563d54ecf695bde1","CRTC":"b7a81f2b97e7f8a3","VGA":"afba826fc8f2ea41"},"png":"ck0001.png"},
+  {"i":2,"ck":[2,0,1108620,1024],"secs":{"PLYR":"c538c83f9e14ddbb","RAND":"8bd8c013246aa84c","CNTS":"4923c2f92ce7a8eb"}},
+  {"i":3,"ck":[2,0,2757400,2048],"secs":{"PLYR":"c538c83f9e14ddbb","RAND":"8bd8c013246aa84c","CNTS":"5fc1638cb0c97eea"}},
+  {"i":4,"ck":[3,283,3152549,2300],"secs":{"PLYR":"c538c83f9e14ddbb","RAND":"8bd8c013246aa84c","CNTS":"3859131e1d383565","GFX":"fb62a439d20ad0bc","PAL":"9c105e5a5f28b9e2","CRTC":"b7a81f2b97e7f8a3","VGA":"90b3ecacaa7c66bd"},"png":"ck0004.png"},
+  {"i":5,"ck":[1,2,3286601,2517],"secs":{"PLYR":"c538c83f9e14ddbb","RAND":"8bd8c013246aa84c","CNTS":"5b406660949d0d01","GFX":"34d4d15f0e0041c7","PAL":"2e404218780e5666","CRTC":"5820c1822f777b43","VGA":"fba6ff457957e866"},"png":"ck0005.png"},
+  {"i":6,"ck":[2,0,3934710,3072],"secs":{"PLYR":"c538c83f9e14ddbb","RAND":"8bd8c013246aa84c","CNTS":"905f2e0b53acaeba"}},
+  {"i":7,"ck":[3,7181,3934971,3072],"secs":{"PLYR":"c538c83f9e14ddbb","RAND":"8bd8c013246aa84c","CNTS":"029947b64faa4c9f","GFX":"08a2aac2625b9ee4","PAL":"1228fea98bf2ca8c","CRTC":"5820c1822f777b43","VGA":"1f987f4a5834d262"},"png":"ck0007.png"},
+  {"i":8,"ck":[3,7181,5108132,3847],"secs":{"PLYR":"c538c83f9e14ddbb","RAND":"8bd8c013246aa84c","CNTS":"625a6cba047f4c75","GFX":"1b7aca0e23295ec1","PAL":"b8203ef3823c75ac","CRTC":"5820c1822f777b43","VGA":"1b069c2df933ce07"},"png":"ck0008.png"},
+  {"i":9,"ck":[1,3,5108134,3847],"secs":{"PLYR":"5ab6935a2c14390c","RAND":"8bd8c013246aa84c","LEVL":"0a01fa252f8ab8a8","CNTS":"1774c4359c05b941","GFX":"fd71cf82b7762662","PAL":"b8203ef3823c75ac","CRTC":"5820c1822f777b43","VGA":"0d848d16cd258924"},"png":"ck0009.png"},
+  {"i":10,"ck":[1,4,5161348,4011],"secs":{"PLYR":"5ab6935a2c14390c","RAND":"8bd8c013246aa84c","LEVL":"0a01fa252f8ab8a8","CNTS":"c271933894a9879c","GFX":"6a0602919ddc81df","PAL":"2e404218780e5666","CRTC":"b7a81f2b97e7f8a3","VGA":"68ac137e6f30f4ab"},"png":"ck0010.png"},
+  {"i":11,"ck":[2,0,5188743,4096],"secs":{"PLYR":"5ab6935a2c14390c","RAND":"8bd8c013246aa84c","LEVL":"0a01fa252f8ab8a8","CNTS":"7ca6169a2c7f7357"}},
+  {"i":12,"ck":[1,5,5215341,4179],"secs":{"PLYR":"5ab6935a2c14390c","RAND":"8bd8c013246aa84c","LEVL":"0a01fa252f8ab8a8","CNTS":"b01259168165c10e","GFX":"41c921f9478edd8d","PAL":"563d54ecf695bde1","CRTC":"b7a81f2b97e7f8a3","VGA":"0470fbe030993f28"},"png":"ck0012.png"},
+  {"i":13,"ck":[3,32769,5687413,4944],"secs":{"PLYR":"5f8029b63fae9bd5","RAND":"995d5630a9e5b9c6","LEVL":"984aefbe7a7bab0f","CNTS":"12bb26e565a3e0dd","GFX":"367acb5eece41a71","PAL":"a50b600f491fa405","CRTC":"b7a81f2b97e7f8a3","VGA":"08cf67cca8a78ef5"},"png":"ck0013.png"},
+  {"i":14,"ck":[3,32768,5721414,4998],"secs":{"PLYR":"395ee424a87a6746","RAND":"fb1b30d4e23853eb","LEVL":"60f94c912b32b0d2","CNTS":"1a67b1206d9f414f","GFX":"bc391f3466e75c1d","PAL":"8e66b5db76624664","CRTC":"b7a81f2b97e7f8a3","VGA":"08cf67cca8a78ef5"},"png":"ck0014.png"},
+  {"i":15,"ck":[2,0,5793085,5120],"secs":{"PLYR":"09ac2c4fc4a5c71c","RAND":"0242621c61f9446b","LEVL":"3416332d86073827","CNTS":"abb340f1540c1c1a"}},
+  {"i":16,"ck":[2,0,6435122,6144],"secs":{"PLYR":"9f9a3fb934ae0cb4","RAND":"46225a0df5ef9d7d","LEVL":"4a6a970dbef4ba4b","CNTS":"81d9e551561f0816"}},
+  {"i":17,"ck":[2,0,7090401,7168],"secs":{"PLYR":"e5cb584c785645b6","RAND":"6804802c41ee11b5","LEVL":"1137f9d394540736","CNTS":"5ad9e5407af3afeb"}},
+  {"i":18,"ck":[2,0,7745038,8192],"secs":{"PLYR":"fc53ffae0d768ce8","RAND":"18afa70e563d51a3","LEVL":"75ce65518d884810","CNTS":"2a7cb4f5dc2eee0b"}},
+  {"i":19,"ck":[2,0,8308140,9216],"secs":{"PLYR":"6b5c9449d96b3778","RAND":"6970455c89b16889","LEVL":"a591806f407ef4ff","CNTS":"1e8a9ac6daa86be5"}},
+  {"i":20,"ck":[2,0,8865157,10240],"secs":{"PLYR":"707206fdac713f58","RAND":"5e70ee5ab9fb98af","LEVL":"44692218e8928b3c","CNTS":"d033c2451af8acb8"}},
+  {"i":21,"ck":[3,32769,9353152,11115],"secs":{"PLYR":"e62b06c94f1957d9","RAND":"cd78582ff96f7557","LEVL":"67605faccc631f0a","CNTS":"6bf3237d4b1fa251","GFX":"c763cc782f437169","PAL":"7f061ea05fa0df4b","CRTC":"b7a81f2b97e7f8a3","VGA":"c7bd4984ac0bc18a"},"png":"ck0021.png"},
+  {"i":22,"ck":[3,32768,9373995,11158],"secs":{"PLYR":"69467592687797ad","RAND":"829cd3d5a7201fb5","LEVL":"8dbddd8ae2399299","CNTS":"49fae2acfe800941","GFX":"6c980aac1d3aeaec","PAL":"b13f2af8945a1277","CRTC":"b7a81f2b97e7f8a3","VGA":"c7bd4984ac0bc18a"},"png":"ck0022.png"},
+  {"i":23,"ck":[2,0,9426202,11264],"secs":{"PLYR":"263f2f49bb36cd9b","RAND":"f7c02614c833a621","LEVL":"5a816c8e64669240","CNTS":"9f46b3bd17cee672"}},
+  {"i":24,"ck":[2,0,9955878,12288],"secs":{"PLYR":"85441368ea344b25","RAND":"947d4a4a3885f4d7","LEVL":"54e34dcab013d3fe","CNTS":"e9ddce1861fc9b9a"}},
+  {"i":25,"ck":[2,0,10607927,13312],"secs":{"PLYR":"6bf640fbe1c7929f","RAND":"6dede76f88565d2f","LEVL":"e169750f72d1924a","CNTS":"69593f6918b4ebf4"}},
+  {"i":26,"ck":[2,0,11259745,14336],"secs":{"PLYR":"541afb63926972dd","RAND":"c7739eb7da130f71","LEVL":"bfe737cea29feec0","CNTS":"5f6c1adb779b8f34"}},
+  {"i":27,"ck":[2,0,11911482,15360],"secs":{"PLYR":"cca140b68defc43e","RAND":"71ea94f8de15f8c7","LEVL":"54e34dcab013d3fe","CNTS":"0b4882185f0b7dbc"}},
+  {"i":28,"ck":[2,0,12566021,16384],"secs":{"PLYR":"e3a9d218de4bff0e","RAND":"d6fe51a114a5cbd5","LEVL":"abb1cfd741be1a53","CNTS":"6695d9f20d2032db"}},
+  {"i":29,"ck":[4,0,13195333,17406],"secs":{"PLYR":"ed3e0300375f7005","RAND":"bfef1fcdd2ed9b0f","LEVL":"8e001e1cfa2098da","CNTS":"2201b2bffe09857b","GFX":"95594ef73864ed47","PAL":"70a3350b7f3f95b4","CRTC":"b7a81f2b97e7f8a3","VGA":"dad9df866dd6bccd"},"png":"ck0029.png"}
+ ]
+}
