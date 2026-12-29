@@ -124,7 +124,11 @@ extern struct Handler CT1;
 extern struct Handler CT2;
 extern struct Handler CT3;
 extern struct Handler CT4;
+#ifdef __TURBOC__
 extern unsigned char res_to_terr[18];
+#else
+extern unsigned char res_to_terr[0x81];   /* MOTION.C says why */
+#endif
 extern struct MotionParams MP;  /* DS:3FA; hit at DS:416, item at DS:417 */
 unsigned char far space_to_motion(char pos, char check);
 unsigned char far grid_move(int dir);
