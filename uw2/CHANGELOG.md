@@ -2,6 +2,10 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw2-vX.Y.Z` (before the move to Underworld Exhumed, `vX.Y.Z`).
 
+## Unreleased
+
+- **Fixed:** a few creatures stand on a terrain code the game has no use for, and the port could take it for lava or air by chance. They now get the terrain DOS gives them. Existing saves remain compatible.
+
 ## 1.2.9 (22 December 2026)
 
 - Fast diagonal movement and rebounds from walls now match the original DOS calculations.

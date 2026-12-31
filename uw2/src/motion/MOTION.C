@@ -81,7 +81,17 @@ struct Handler CT1, CT2, CT3, CT4;          /* DS:26BA, 26C6, 26D2, 26DE */
 
 /* A terrain byte (one bit set) to the 0-4 code an object stores: 1 plain, 2 water,
    4 lava, 8 ice and 0x10 air give 0, 1, 2, 3 and 4. */
+#ifdef __TURBOC__
 unsigned char res_to_terr[18] = { 0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 4 };
+#else
+/* The object's terrain code has 3 bits, and some creatures in LEV.ARK hold 5, 6 or 7, so
+   get_phys_data's 1 << code can be 20h, 40h or 80h, and set_phys_data then reads past the 18
+   entries. DOS reads its own data there: [20h] is MP.step[2]'s low byte, always 0, [40h] is in
+   MP.headings, [80h] in VIEW3D.C's trans_grid. The host's data is laid out otherwise ([80h]
+   was a byte of a pointer), so the port's table alone goes that far, with DOS's bytes. */
+unsigned char res_to_terr[0x81] = { 0, 0, 1, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 4,
+                                    [0x40] = 0xA0, [0x80] = 9 };
+#endif
 
 /* headings[] are the wall normals do_2dbounce reflects from, indexed by the direction
    ComputeHeading finds (0 to 7, eighths of a turn) or by major * 2 for a plain wall
