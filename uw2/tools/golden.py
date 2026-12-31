@@ -49,12 +49,13 @@ SESSIONS = [n for n in _ORDER if n in _RECS] + [n for n in _RECS if n not in _OR
 # Both casts load the same test character. Keep these directory sessions together
 # so the UW2 runner can stage them without changing Exhume's shared replay list.
 SPELL_SESSIONS = ['spells/reveal', 'spells/study']
-SESSIONS += SPELL_SESSIONS
+SESSIONS += SPELL_SESSIONS + ['spells/mushrooms']
 # replayed with the saved game (SAVE1) another session makes; weightwrap's comes from a setup
 # session (tests/replay/setup/weightless/), which only the port replays: its cheats make a carried
 # weight of 0 with a candle in the pack, as a saved game edited elsewhere can hold it
 STAGE_FROM = {'load': 'items', 'weightwrap': 'setup/weightless'}
 STAGE_FROM.update(dict.fromkeys(SPELL_SESSIONS, 'setup/spell-targets'))
+STAGE_FROM['spells/mushrooms'] = 'setup/mushrooms'
 FORMAT = 1
 # Words of a section where a far pointer's segment is kept: compared as which far block they name
 # (SEGS), as tools/replay.py's segment_words finds them between two dumps. These are all the eight

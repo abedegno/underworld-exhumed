@@ -19,3 +19,16 @@ void port_game_nulls(unsigned char *null_near, unsigned char *null_far)
     null_far[2] = (unsigned char)((0x1FC7 + PORT_LOAD_SEG) & 0xFF);
     null_far[3] = (unsigned char)((0x1FC7 + PORT_LOAD_SEG) >> 8);
 }
+
+/* n bytes of DOS's memory from 0000:off on, for LIGHTING.C's random_light, which copies 4 KB of
+   it over the light maps. The interrupt vectors: 0 to 7 as above, the others to 5Fh as DOSBox's
+   default handler, F000:1060, which is what 6 and 7 hold. The rest (the BIOS's and DOS's data)
+   depends on the machine and is mostly zeros, so it is zeros here. */
+void port_low_memory(unsigned char *dst, unsigned off, unsigned n)
+{
+    unsigned char ds0[0x100], vectors[0x400] = { 0 };
+    unsigned i;
+    for (i = 8; i < 0x60; i++) memcpy(vectors + i * 4, "\x60\x10\x00\xf0", 4);
+    port_game_nulls(ds0, vectors);
+    for (i = 0; i < n; i++) dst[i] = off + i < sizeof vectors ? vectors[off + i] : 0;
+}

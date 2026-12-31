@@ -1,0 +1,14 @@
+# Load slot I and eat two mushrooms, letting each wear off (at most 20 seconds). The first ever
+# is always the 3D view's effect (set_cyb); the second drew the one that darkens the view
+# (random_light), where the port stopped. UW1 never seeds rand, so the moment of the second click
+# decides which of the three comes: at 43.4 s it is this one. No input while the view is dark: DOS
+# darkens it with its own low memory, so that picture is the machine's and no golden can hold it.
+9000 key esc
+12000 key enter
+15000 key enter
+19000 move 250 92
+19300 mdown 250 92 left
+19500 mup 250 92 left
+43400 mdown 250 92 left
+43600 mup 250 92 left
+65000 move 160 100
