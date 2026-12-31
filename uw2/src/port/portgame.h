@@ -70,5 +70,7 @@ enum { ENH_SKIP_INTRO, ENH_WRAP_MENU, ENH_FAST_PANELS, ENH_FREE_HEADING, ENH_SUB
 /* --enhance modern-keys: the key code a lone left Shift gives (ui/MOUSE.C), unused by the game */
 #define PORT_KEY_LSHIFT 0xBF
 int port_pitch_bound(void);                 /* game/PLAYER.C: the pitch's bound either way */
+/* DOS's memory at 0000:off (mem/nulls.c), for map/LIGHTING.C's mushroom effect */
+void port_low_memory(unsigned char *dst, unsigned off, unsigned n);
 
 #endif

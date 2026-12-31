@@ -110,11 +110,15 @@ void far random_light(char enabled)
     if (enabled != 0) {
         /* match: the EXE reads the byte for the segment too and then discards it
            (mov al,0), which is what the byte times 0 compiles to */
+#ifdef __TURBOC__
         movedata(ModelData_seg052_519C_2600 * 0,
                                         ModelData_seg052_519C_2600,
                                         FP_SEG(cLightTabs),
                                         FP_OFF(cLightTabs),
                                         0x1000);
+#else
+        port_low_memory(cLightTabs, ModelData_seg052_519C_2600, 0x1000);  /* the port has no segment 0 */
+#endif
         for (i = 0; i < 16; i++) {
             cLightTabs[i * 256] = 0;
             ((char far *)MK_FP(FP_SEG(cLightTabs), FP_OFF(cLightTabs)))[i * 256 + 1] = 0;

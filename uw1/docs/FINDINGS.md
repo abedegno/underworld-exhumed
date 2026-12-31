@@ -267,6 +267,15 @@ Each entry was re-read against the source before it was written here, and each "
 - **A long step of the bin clock leaves a distant critter due for ever.** `move_mobile` ([critter/AI.C](../src/critter/AI.C#L1550)) has UW2's loop, described in [UW2's FINDINGS](../../uw2/docs/FINDINGS.md#a-long-step-of-the-bin-clock-leaves-a-distant-critter-due-for-ever): unreachable in DOS, but a port paused for a second can freeze for good. The port caps the step at 8, as UW2's does.
 - **Slips in code nothing calls** (see [Dead code](#dead-code)): GRDB.C's `gr_getlab` tests an unsigned stack pointer for being negative and `gr_freelab` bounds its push at 0x5F where the stack has 32 entries (both games, [3d/GRDB.C](../src/3d/GRDB.C)); GRSPIC.C's `seg009_2C6` passes the addresses of its own parameters in its video memory branch, so its result would be lost ([gfx/GRSPIC.C](../src/gfx/GRSPIC.C)).
 
+### A creature's terrain code can be one the game has no use for
+
+- **What happens:** a mobile object's record has a 3-bit terrain code, 0 to 4 (plain, water, lava, ice, air). `get_phys_data` makes the terrain byte as `1 << code`, and `set_phys_data` turns it back with `res_to_terr`, which has 18 entries. A code of 5, 6 or 7 gives 20h, 40h or 80h. If nothing sets the byte between the two, as for a creature that stands still, the lookup is past the table's end.
+- **Where:** `get_phys_data` and `set_phys_data` in [motion/OBJPHYS.C](../src/motion/OBJPHYS.C); `res_to_terr` in [motion/MOTION.C](../src/motion/MOTION.C).
+- **Evidence:** code reading; both games. The game data reaches it: of the creatures active in the shipped `LEV.ARK`, number 218 on level 2 and the Slasher of Veils (184) on level 9 have code 7. A DOS replay with these codes put into nine creatures shows it (`tools/terraincheck.py`).
+- **Confidence:** confirmed.
+- **Effect:** DOS reads its own data there, the same bytes in both games: 0 at 20h (`MP.step[2]`'s low byte), A0h at 40h (in `MP.headings`) and 9 at 80h (in `trans_grid`). The low three bits are kept, so codes 5 and 6 become 0 (plain) and 7 becomes 1 (water).
+- **For a port:** matching DOS means those three values. This port's `res_to_terr` goes on to 80h and holds them ([PORT.md](PORT.md)).
+
 ### Finding room near a spot: the clearing pass stops early, and the visited table is half cleared
 
 - **What happens:** `find_good_x_and_y` searches outwards from a square, breadth first, for one where an object fits (a teleport's arrival, a critter or object put down). Two slips:
