@@ -79,6 +79,7 @@ static void port_search_report(int x, int y, char clear, int found, int nx, int 
                               : "search-probe: from %d %d clear %d none\n", x, y, clear, nx, ny);
 }
 #endif
+#ifdef __TURBOC__
 #define VISIT(tx, ty) \
     if (!VISITED(tx, ty) && nnext < 20 \
         && (tx) >= xmin && (tx) <= xmax && (ty) >= ymin && (ty) <= ymax) { \
@@ -87,6 +88,19 @@ static void port_search_report(int x, int y, char clear, int found, int nx, int 
         nnext++; \
         visited[(tx) - xmin] |= 1 << ((ty) - ymin); \
     }
+#else
+/* port only: the box is tested first, so a square one step outside it is refused without
+   reading visited[-1] or visited[10] or shifting by -1, which DOS reads (or shifts by) before
+   its own test refuses the square all the same (tools/searchboxcheck.py) */
+#define VISIT(tx, ty) \
+    if ((tx) >= xmin && (tx) <= xmax && (ty) >= ymin && (ty) <= ymax \
+        && !VISITED(tx, ty) && nnext < 20) { \
+        next[nnext][0] = (tx); \
+        next[nnext][1] = (ty); \
+        nnext++; \
+        visited[(tx) - xmin] |= 1 << ((ty) - ymin); \
+    }
+#endif
 /* Finds where obj fits near (x, y), searching outward (the comment and macros above);
    the tile found goes to *nx, *ny. Returns 0 when there is none. */
 char far find_good_x_and_y(struct Object far *obj, int x, int y,

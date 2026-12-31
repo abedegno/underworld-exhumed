@@ -19,12 +19,15 @@ for each search, where it started and what it found), once as it is and once wit
 table filled with set bits before it is cleared (UW1PORT_SEARCH_POISON), as the worst stack
 would leave it: with the whole table cleared the poison changes nothing.
 
+The edges of the search's box are tools/searchboxcheck.py's (the repository's), run from here
+for this game: they need made-up maps and UBSan's array bounds and shift checks.
+
     python3 tools/searchcheck.py [--config PATH]
 
 Passes when the replays end by themselves, the teleport's search from (43,9) finds (44,9) and
 the arrival's search from there finds (44,9) again, the same with the poison, and the probe
 says nothing when off. Exit status 0 when every check passes."""
-import os, re, sys, shutil, tempfile
+import os, re, sys, shutil, tempfile, subprocess
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
 from exhume import EXHUME
 sys.path.insert(0, os.path.join(EXHUME, 'tools'))
@@ -82,7 +85,10 @@ def main():
         check('the probe reports nothing when off', runs['with the probe off'] == [], runs['with the probe off'])
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    n = 7
+    rc = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(here)), 'tools', 'searchboxcheck.py'),
+                         'uw1']).returncode
+    check('at the edges of its box the search reads nothing outside the table (searchboxcheck.py)', rc == 0, f'status {rc}')
+    n = 8
     print(f'searchcheck: {n - len(bad)} of {n} checks pass')
     return 1 if bad else 0
 

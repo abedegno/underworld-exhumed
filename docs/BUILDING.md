@@ -111,6 +111,18 @@ ten-step sight limit and the different flood limits (UW1 32, UW2 40).
 The native probe also checks that a full 63-square direct path rejects another
 step and that a new route can start immediately afterward.
 
+## The search for room near a square
+
+Run `python3 tools/searchboxcheck.py` to check the edges of the box that
+`find_good_x_and_y` searches, in both games. It needs Clang and no game data.
+The probe builds each game's `WORLDEV.C` with UBSan's array bounds and shift
+checks and searches made-up maps. Four are a passage out of one side of the box,
+one is open floor all round, and two start in a corner of the map. The sanitizer
+stops at a read outside the visited table, which the result cannot show. Each
+case also compares every square tried, in order, with a second search, and checks
+that it stepped out of the sides it is for. Each game's `tools/searchcheck.py`
+runs it in `make test`.
+
 ## Creature decisions
 
 Run `python3 tools/decisioncheck.py` to compare both ports with recorded
