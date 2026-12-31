@@ -666,6 +666,7 @@ fast = [
     ["map notes", "{python} tools/notescheck.py --config {config}", "port build"],
     ["the void", "{python} tools/voidcheck.py --config {config}", "port build"],
     ["armour spells", "{python} tools/armourcheck.py --config {config}", "port build"],
+    ["creatures' terrain", "{python} tools/terraincheck.py --config {config}", "port build"],
 ]
 full = [
     ["the gate", "{python} {exhume}/tools/gate.py --config {config} check"],
@@ -683,5 +684,6 @@ full = [
     ["map notes", "{python} tools/notescheck.py --config {config}", "port build"],
     ["the void", "{python} tools/voidcheck.py --config {config}", "port build"],
     ["armour spells", "{python} tools/armourcheck.py --config {config}", "port build"],
+    ["creatures' terrain", "{python} tools/terraincheck.py --config {config}", "port build"],
     ["coverage report", "{python} {exhume}/tools/coverage.py --config {config}", "port build"],
 ]

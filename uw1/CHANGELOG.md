@@ -2,8 +2,9 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw1-vX.Y.Z`.
 
-## 1.0.8 (unreleased)
+## Unreleased
 
+- **Fixed:** a few creatures stand on a terrain code the game has no use for, and the port could take it for lava or air by chance. The first are on level 2. They now get the terrain DOS gives them. Existing saves remain compatible.
 - **Fixed:** hallucinating, for example after eating mushrooms, could close the game. One of the three effects, picked at random, darkens the view using memory that only DOS has. The view now goes dark as in DOS and comes back when the effect wears off. Existing saves remain compatible.
 
 ## 1.0.7 (22 December 2026)

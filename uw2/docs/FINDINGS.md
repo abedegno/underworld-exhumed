@@ -299,6 +299,15 @@ clang finds six more locals that some path reads before setting (`-Wsometimes-un
 
 The others are not reached by any of the eight recorded sessions, which cover the automap and a note, the inventory, a conversation, combat, saving and loading. Two checks show it. Branch coverage of the port over all eight (`tools/portbuild.py --coverage`) never takes the path on which each is read unset: `curx` in [ui/AUTOMAP.C](../src/ui/AUTOMAP.C)'s `ManageDungeonMap` is unset only when all 100 map notes are used (the items session writes one, so `curx` is set before it is read), `charges` in [obj/OBJUSE.C](../src/obj/OBJUSE.C) only when the object holds no cast-on-use spell (no session uses a charged object, so the function never runs), `count` in [ui/PANELS.C](../src/ui/PANELS.C) only when `DATA\weap.dat` cannot be opened (it is then passed to `gronk_gr` unset), and `file` in CUTS.C's `cutsop_data` (above) only for a value other than 996. And a port built with every uninitialised local filled with a pattern (`-ftrivial-auto-var-init=pattern`) replays all eight sessions with dumps identical to DOS's, so no other read-before-set local the sessions reach (clang's fifty "may be" reports included) changes the game's state. Each of the four still needs `STACK_JUNK` and a decision when a session reaches it. (`size` in [conv/BABL.C](../src/conv/BABL.C), on the list before, is the `READ_PAIR` case below and is set by the read.)
 
+### A creature's terrain code can be one the game has no use for
+
+- **What happens:** a mobile object's record has a 3-bit terrain code, 0 to 4 (plain, water, lava, ice, air). `get_phys_data` makes the terrain byte as `1 << code`, and `set_phys_data` turns it back with `res_to_terr`, which has 18 entries. A code of 5, 6 or 7 gives 20h, 40h or 80h. If nothing sets the byte between the two, as for a creature that stands still, the lookup is past the table's end.
+- **Where:** `get_phys_data` and `set_phys_data` in [motion/OBJPHYS.C](../src/motion/OBJPHYS.C); `res_to_terr` in [motion/MOTION.C](../src/motion/MOTION.C).
+- **Evidence:** code reading; both games. UW2.EXE has the same table, and the same bytes after it, as UW.EXE, where a DOS replay shows it (UW1's `tools/terraincheck.py`). UW2's `LEV.ARK` was not searched for such codes.
+- **Confidence:** confirmed.
+- **Effect:** DOS reads its own data there, the same bytes in both games: 0 at 20h (`MP.step[2]`'s low byte), A0h at 40h (in `MP.headings`) and 9 at 80h (in `trans_grid`). The low three bits are kept, so codes 5 and 6 become 0 (plain) and 7 becomes 1 (water).
+- **For a port:** matching DOS means those three values. This port's `res_to_terr` goes on to 80h and holds them ([PORT.md](PORT.md)).
+
 ### Finding room near a spot: the clearing pass stops early, and the visited table is half cleared
 
 - **What happens:** `find_good_x_and_y` searches outwards from a square, breadth first, for one where an object fits (a teleport's arrival, a critter or object put down). Two slips:
