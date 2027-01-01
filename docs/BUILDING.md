@@ -75,7 +75,7 @@ The ports take `--input-script FILE`, for tests: keys and mouse events at set ti
 8500 look 200 -40      relative motion, as a captured mouse gives (mouse-look): right and up
 ```
 
-A bad line stops the run, naming it. (Related test switches: `UW1PORT_TEXTURE_PROBE` makes UW1's texture mappers draw each face in a colour of its own, for Exhume's `tools/enhcheck.py coverage`; `UWnPORT_HOLE_PROBE=N` clears the 3D view to colour N before each frame and reports the pixels still N after it on stderr, and `UWnPORT_NO_BACK_PASS` leaves out `wide-pitch`'s drawing behind the player, for `tools/enhcheck.py holes`; `UWnPORT_ARMOUR_PROBE` reports the player's armour at the four hit locations and the armour spells' level on stderr each time the game works them out, for each game's `tools/armourcheck.py` (the fix `armour-spells`); `UWnPORT_POS_LOG` prints the player's position and facing at the end of the run, with how many 3D frames came under 8 ticks apart, for `tools/movecheck.py`.) The enhancements' sessions are made this way (`tests/replay/enhanced/*/session.script`; Exhume's `tools/enhcheck.py baseline record NAME`). Two recordings of one script differ in timing, since the events arrive between frames while the game reads its input on its own thread; a recording's replay is what is exact.
+A bad line stops the run, naming it. (Related test switches: `UW1PORT_TEXTURE_PROBE` makes UW1's texture mappers draw each face in a colour of its own, for Exhume's `tools/enhcheck.py coverage`; `UWnPORT_HOLE_PROBE=N` clears the 3D view to colour N before each frame and reports the pixels still N after it on stderr, and `UWnPORT_NO_BACK_PASS` leaves out `wide-pitch`'s drawing behind the player, for `tools/enhcheck.py holes`; `UWnPORT_ARMOUR_PROBE` reports the player's armour at the four hit locations and the armour spells' level on stderr each time the game works them out, for each game's `tools/armourcheck.py` (the fix `armour-spells`); `UWnPORT_SEARCH_PROBE` reports each of `find_good_x_and_y`'s searches for room near a square (where it started, what it found) and `UWnPORT_SEARCH_POISON` fills its visited table with set bits before the search clears it, for each game's `tools/searchcheck.py`; `UWnPORT_POS_LOG` prints the player's position and facing at the end of the run, with how many 3D frames came under 8 ticks apart, for `tools/movecheck.py`.) The enhancements' sessions are made this way (`tests/replay/enhanced/*/session.script`; Exhume's `tools/enhcheck.py baseline record NAME`). Two recordings of one script differ in timing, since the events arrive between frames while the game reads its input on its own thread; a recording's replay is what is exact.
 
 ### Cheats, for tests
 
@@ -110,6 +110,18 @@ walls, and tests visibility at eight positions within a tile. It covers the
 ten-step sight limit and the different flood limits (UW1 32, UW2 40).
 The native probe also checks that a full 63-square direct path rejects another
 step and that a new route can start immediately afterward.
+
+## The search for room near a square
+
+Run `python3 tools/searchboxcheck.py` to check the edges of the box that
+`find_good_x_and_y` searches, in both games. It needs Clang and no game data.
+The probe builds each game's `WORLDEV.C` with UBSan's array bounds and shift
+checks and searches made-up maps. Four are a passage out of one side of the box,
+one is open floor all round, and two start in a corner of the map. The sanitizer
+stops at a read outside the visited table, which the result cannot show. Each
+case also compares every square tried, in order, with a second search, and checks
+that it stepped out of the sides it is for. Each game's `tools/searchcheck.py`
+runs it in `make test`, and CI runs it on every push.
 
 ## Creature decisions
 
