@@ -2,11 +2,13 @@
 
 For players. Each release's notes are drafted from here. Releases are tagged `uw1-vX.Y.Z`.
 
-## Unreleased
+## 1.0.8 (1 January 2027)
 
-- **Fixed:** a teleport could refuse a destination that has free floor beside it, or put you on a farther square, and do so in one run and not in its replay. The game's search for room near a square never clears part of its table of squares already tried (a fault of the original, in DOS too, where it depends on what the program's stack held). The port now clears the whole table and gives it the room it was short of, so the result is the same every time. At the edges of the area it searches, it no longer looks outside the table either. In UW1 a teleport onto level 1's square (43,9) was refused before.
-- **Fixed:** a few creatures stand on a terrain code the game has no use for, and the port could take it for lava or air by chance. The first are on level 2. They now get the terrain DOS gives them. Existing saves remain compatible.
-- **Fixed:** hallucinating, for example after eating mushrooms, could close the game. One of the three effects, picked at random, darkens the view using memory that only DOS has. The view now goes dark as in DOS and comes back when the effect wears off. Existing saves remain compatible.
+- Hallucinations after eating mushrooms can darken the view without closing the game. Vision returns when the effect wears off.
+- If a teleport destination is blocked, the game now checks nearby squares consistently and no longer skips free floor beside the target.
+- Creatures with unusual terrain codes now use the same terrain as in DOS. Previously, the port could treat the ground beneath them as lava or air.
+
+Existing saves remain compatible.
 
 ## 1.0.7 (22 December 2026)
 
