@@ -121,7 +121,7 @@ one is open floor all round, and two start in a corner of the map. The sanitizer
 stops at a read outside the visited table, which the result cannot show. Each
 case also compares every square tried, in order, with a second search, and checks
 that it stepped out of the sides it is for. Each game's `tools/searchcheck.py`
-runs it in `make test`.
+runs it in `make test`, and CI runs it on every push.
 
 ## Creature decisions
 
