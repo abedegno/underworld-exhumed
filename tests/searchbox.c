@@ -95,6 +95,7 @@ static int model(int x, int y, int x0, int y0, int x1, int y1, int want[][2], in
 
 /* name, start, the open squares (x0 y0 x1 y1), where the object fits (-1 nowhere), the box it
    should search, and the sides it must step out of */
+#pragma pack(push, 8)
 static const struct Case {
     const char *name;
     int x, y, open[4], fit[2], box[4], sides;
@@ -113,6 +114,7 @@ static const struct Case {
     { "low",    1,  1, {  1,  1,  3,  1 }, { -1, -1 }, {  1,  1, 10, 10 }, 1 << WEST | 1 << SOUTH },
     { "high",  62, 62, { 60, 62, 62, 62 }, { -1, -1 }, { 58, 58, 62, 62 }, 1 << EAST | 1 << NORTH }
 };
+#pragma pack(pop)
 
 int main(int argc, char *argv[])
 {
